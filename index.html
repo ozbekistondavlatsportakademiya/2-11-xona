@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sport psixologiyasi — oʻquv-metodik xona</title>
+<style>
+:root{--bg:#F8FAFC;--bg2:#EEF4FF;--card:rgba(255,255,255,.92);--tx:#0F172A;--mut:#475569;--bd:rgba(30,58,138,.16);--sh:0 8px 28px rgba(30,58,138,.10);--c0:#1E3A8A;--c1:#059669;--c2:#D97706;--c3:#E11D48;--ln:rgba(30,58,138,.35);--ov:rgba(15,23,42,.45)}
+[data-theme=dark]{--bg:#1E293B;--bg2:#27375A;--card:rgba(51,65,85,.92);--tx:#F1F5F9;--mut:#CBD5E1;--bd:rgba(148,163,184,.3);--sh:0 8px 28px rgba(0,0,0,.25);--c0:#7DB2FF;--c1:#34D399;--c2:#FBBF24;--c3:#FB7185;--ln:rgba(203,213,225,.45);--ov:rgba(0,0,0,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--tx);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;min-height:100vh;line-height:1.5;transition:background .4s,color .3s}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.top{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:10px clamp(12px,3vw,32px);background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.brand{font-weight:800;letter-spacing:.3px;display:flex;align-items:center;gap:8px;color:var(--c0)}
+.brand svg{width:34px;height:34px;overflow:visible}
+.logo .lb{transform-origin:16px 15px;animation:beat 1.6s ease-in-out infinite}
+.logo .lp{stroke:var(--c3);stroke-dasharray:60;stroke-dashoffset:60;animation:ecg 2.4s linear infinite}
+.logo .lo{transform-origin:16px 16px;animation:spin 14s linear infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.1)}30%{transform:scale(1)}}
+@keyframes ecg{0%{stroke-dashoffset:60}60%,100%{stroke-dashoffset:-60}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;text-decoration:none;color:var(--tx);border:1px solid var(--bd);transition:.2s}
+.nav a:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.nav a:nth-child(1):hover{border-color:var(--c0)}.nav a:nth-child(2):hover{border-color:var(--c1)}.nav a:nth-child(3):hover{border-color:var(--c2)}.nav a:nth-child(4):hover{border-color:var(--c3)}
+.ctl{display:flex;gap:8px;align-items:center}
+.lang{display:flex;border:1px solid var(--bd);border-radius:999px;overflow:hidden}
+.lang button{padding:6px 12px;font-weight:700;font-size:.82rem;transition:.2s}
+.lang button.on{background:var(--c0);color:#fff}
+[data-theme=dark] .lang button.on{color:#0F172A}
+.tg{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;transition:.3s}
+.tg:hover{transform:rotate(25deg)}
+.tg svg{width:20px;height:20px}
+.hero{max-width:1100px;margin:0 auto;padding:clamp(36px,7vw,80px) 20px 24px;text-align:center}
+.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.15;background:linear-gradient(90deg,var(--c0),var(--c1),var(--c2),var(--c3));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:200% center}}
+.hero p{max-width:720px;margin:14px auto 0;color:var(--mut);font-size:1.05rem}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.stats span{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);font-weight:700;font-size:.9rem}
+.stand{max-width:1280px;margin:34px auto;padding:0 clamp(10px,2.5vw,24px)}
+.stand[data-s="0"]{--ac:var(--c0)}.stand[data-s="1"]{--ac:var(--c1)}.stand[data-s="2"]{--ac:var(--c2)}.stand[data-s="3"]{--ac:var(--c3)}
+.sh{display:flex;gap:14px;align-items:center;margin-bottom:16px}
+.num{width:46px;height:46px;flex:none;border-radius:14px;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.3rem;box-shadow:0 8px 20px -6px var(--ac)}
+[data-theme=dark] .num{color:#0F172A}
+.sh h2{font-size:clamp(1.1rem,2.6vw,1.6rem);line-height:1.2}
+.sh p{color:var(--mut);font-size:.92rem}
+.board{position:relative;padding:clamp(14px,3vw,34px);border-radius:26px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 10% 0,var(--ac),transparent 70%);opacity:.07;pointer-events:none}
+.lines{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.lines path,.lines line{fill:none;stroke:var(--ac);stroke-opacity:.5;stroke-width:1.8;stroke-dasharray:5 6;animation:dash 1.6s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+.board>*:not(.lines){position:relative;z-index:1}
+.node{display:inline-flex;align-items:center;gap:9px;text-align:left;padding:9px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--ac);font-weight:700;font-size:.82rem;line-height:1.25;box-shadow:0 2px 10px rgba(30,58,138,.07);transition:transform .25s,box-shadow .25s;max-width:100%}
+.node:hover,.node:focus-visible{transform:translateY(-4px);box-shadow:0 14px 26px -10px var(--ac);outline:none}
+.node .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(127,127,127,.13);color:var(--ac)}
+.node .ic svg{width:19px;height:19px}
+.node.big{font-size:1rem;padding:13px 18px;background:var(--ac);color:#fff;border-color:var(--ac)}
+[data-theme=dark] .node.big{color:#0F172A}
+.node.big .ic{background:rgba(255,255,255,.25);color:inherit}
+.node.head{width:100%;background:rgba(127,127,127,.1);font-size:.88rem}
+.node.item{font-weight:600;font-size:.8rem;width:100%}
+.lvl{display:flex;justify-content:center;gap:clamp(10px,3vw,40px);flex-wrap:wrap;margin:0 0 clamp(30px,5vw,56px)}
+.lvl.four{gap:clamp(8px,1.6vw,18px)}
+.lvl:last-child{margin-bottom:0}
+.lvl .node{max-width:340px}
+.lvl.four .node{max-width:250px;flex-direction:column;text-align:center;align-items:center}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:clamp(26px,4vw,48px)}
+.row:last-child{margin-bottom:0}
+.row.mid{align-items:center;gap:12px clamp(14px,3vw,34px)}
+.grp{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.core{padding:20px 30px!important;font-size:1.2rem!important;border-radius:50px!important;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--ac)}50%{box-shadow:0 0 0 14px transparent}}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:clamp(30px,5vw,52px) 0}
+.col{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:rgba(127,127,127,.07);border:1px solid var(--bd)}
+.g4{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,3.5vw,44px) 16px}
+.blk{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:rgba(127,127,127,.07);border:1px solid var(--bd)}
+.blk .node.item{align-items:flex-start}
+.a{grid-column:3/10;grid-row:1}.hp{grid-column:10/13;grid-row:1/4}.m{grid-column:1/5;grid-row:2;align-self:center}.chain{grid-column:5/10;grid-row:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}.p{grid-column:1/4;grid-row:3;align-self:center;display:flex;justify-content:center}.crit{grid-column:4/7;grid-row:3}.apps{grid-column:7/10;grid-row:3;align-self:center}.cards{grid-column:1/13;grid-row:4;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chain .pair{display:flex;flex-direction:column;gap:8px}
+.chain .ar{font-size:1.4rem;color:var(--ac);font-weight:800}
+.card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:rgba(127,127,127,.07);border:1px solid var(--bd)}
+.card .node.head{background:var(--ac);color:#fff}
+[data-theme=dark] .card .node.head{color:#0F172A}
+.card .node.head .ic{background:rgba(255,255,255,.25);color:inherit}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.swap{animation:sw .35s ease}
+@keyframes sw{from{opacity:.2;transform:translateY(5px)}to{opacity:1;transform:none}}
+footer{text-align:center;color:var(--mut);padding:30px 16px 50px;font-size:.88rem}
+.md{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:14px;background:var(--ov);backdrop-filter:blur(5px)}
+.md.show{display:flex;animation:fi .25s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.mbox{width:min(760px,100%);max-height:92vh;display:flex;flex-direction:column;border-radius:24px;background:var(--bg);border:1px solid var(--bd);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,.9,.3,1.2);overflow:hidden}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}to{opacity:1;transform:none}}
+.mtop{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.sbox{position:relative;flex:1}
+.sbox input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.sbox input:focus{outline:2px solid var(--c0)}
+.sr{position:absolute;left:0;right:0;top:46px;background:var(--bg);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);max-height:260px;overflow:auto;display:none;z-index:5}
+.sr button{display:block;width:100%;text-align:left;padding:9px 14px;font-size:.88rem;border-bottom:1px solid var(--bd)}
+.sr button:hover{background:rgba(127,127,127,.14)}
+.mx{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd);font-size:1.3rem}
+.mx:hover{background:var(--c3);color:#fff}
+.mbody{padding:20px 22px;overflow:auto;--ac:var(--c0)}
+.mh{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.mic{flex:none;width:76px;height:76px;border-radius:22px;display:grid;place-items:center;background:var(--ac);color:#fff;box-shadow:0 12px 26px -8px var(--ac)}
+[data-theme=dark] .mic{color:#0F172A}
+.mic svg{width:44px;height:44px}
+.mchip{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--ac);color:var(--ac);margin-bottom:6px}
+.mh h2{font-size:clamp(1.15rem,3vw,1.5rem);line-height:1.25}
+#mp p{margin-bottom:12px;font-size:1rem}
+.mf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--bd)}
+.mf button{padding:9px 16px;border-radius:12px;border:1px solid var(--bd);font-weight:700;font-size:.88rem;transition:.2s}
+.mf button:hover{background:var(--c0);color:#fff;transform:translateY(-2px)}
+[data-theme=dark] .mf button:hover{color:#0F172A}
+#mc{color:var(--mut);font-size:.85rem}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.a,.hp,.m,.chain,.p,.crit,.apps,.cards{grid-column:1/-1;grid-row:auto}.cards{grid-template-columns:1fr}.p{justify-content:flex-start}}
+@media(max-width:600px){.cols{grid-template-columns:1fr}.node{font-size:.78rem}.brand span{display:none}.lvl .node,.lvl.four .node{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg class="logo" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g class="lb"><path d="M13 8a3.5 3.5 0 0 0-3.5 3.5v.5A3.5 3.5 0 0 0 7 15.5 3.5 3.5 0 0 0 9.5 19v.5A3.5 3.5 0 0 0 13 23h2.5V8H13zM19 8a3.5 3.5 0 0 1 3.5 3.5v.5a3.5 3.5 0 0 1 2.5 3.5 3.5 3.5 0 0 1-2.5 3.5v.5A3.5 3.5 0 0 1 19 23h-2.5V8H19z"/></g><path class="lp" d="M3 27h6l2-4 3 7 2-5 2 2h11"/><circle class="lo" cx="16" cy="16" r="14.5" stroke-dasharray="3 5" stroke-opacity=".5"/></svg><span data-u="brand"></span></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="ctl">
+    <div class="lang" id="lang"><button data-l="0" class="on">UZ</button><button data-l="1">RU</button><button data-l="2">EN</button></div>
+    <button class="tg" id="tg" aria-label="theme"></button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <h1 data-u="title"></h1>
+    <p data-u="sub"></p>
+  </section>
+  <section class="stand" id="st1" data-s="0"><div class="sh rv"><div class="num">1</div><div><h2 data-st="0" data-k="n"></h2><p data-st="0" data-k="s"></p></div></div><div class="board" id="b1"></div></section>
+  <section class="stand" id="st2" data-s="1"><div class="sh rv"><div class="num">2</div><div><h2 data-st="1" data-k="n"></h2><p data-st="1" data-k="s"></p></div></div><div class="board" id="b2"></div></section>
+  <section class="stand" id="st3" data-s="2"><div class="sh rv"><div class="num">3</div><div><h2 data-st="2" data-k="n"></h2><p data-st="2" data-k="s"></p></div></div><div class="board" id="b3"></div></section>
+  <section class="stand" id="st4" data-s="3"><div class="sh rv"><div class="num">4</div><div><h2 data-st="3" data-k="n"></h2><p data-st="3" data-k="s"></p></div></div><div class="board" id="b4"></div></section>
+</main>
+<footer data-u="foot"></footer>
+
+<div class="md" id="md" aria-hidden="true">
+  <div class="mbox" role="dialog" aria-modal="true">
+    <div class="mtop"><div class="sbox"><input id="q" type="search" autocomplete="off"><div class="sr" id="sr"></div></div><button class="mx" id="mx" aria-label="close">×</button></div>
+    <div class="mbody" id="mbody"><div class="mh"><div class="mic" id="mic"></div><div><span class="mchip" id="mchip"></span><h2 id="mt"></h2></div></div><div id="mp"></div></div>
+    <div class="mf"><button id="pv"></button><span id="mc"></span><button id="nx"></button></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ---------- IKONKALAR ---------- */
+var IC={
+tree:'<circle cx="12" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="19" r="2"/><circle cx="12" cy="13" r="2"/><path d="M12 7v4M11 14l-4 4M13 14l4 4"/>',
+person:'<circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6 7-6s7 2 7 6"/>',
+team:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 19c0-3.5 2.7-5.5 6-5.5s6 2 6 5.5M15 14c3 0 6 1.5 6 5"/>',
+brain:'<path d="M9 4a3 3 0 0 0-3 3v1a3 3 0 0 0-2 3 3 3 0 0 0 2 3v1a3 3 0 0 0 3 3h1V4H9zM15 4a3 3 0 0 1 3 3v1a3 3 0 0 1 2 3 3 3 0 0 1-2 3v1a3 3 0 0 1-3 3h-1V4h1z"/>',
+chart:'<path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/>',
+flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM8 7h7"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+shield:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/>',
+dna:'<path d="M8 3c0 6 8 6 8 12s-8 6-8 6M16 3c0 6-8 6-8 12M9 8h6M9 16h6"/>',
+chat:'<path d="M4 5h16v11H9l-5 4V5z"/>',
+cross:'<path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6V4z"/>',
+flask:'<path d="M9 3h6M10 3v6L5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1l-5-10V3M8 14h8"/>',
+gear:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+bolt:'<path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z"/>',
+scale:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 0 0 6 0L5 8zM19 8l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+pulse:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',
+puzzle:'<path d="M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4h-4v-2a2 2 0 1 0-4 0v2H6v-4h2a2 2 0 1 0 0-4H6V6h4V4z"/>',
+compass:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5 5-2z"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3z"/>',
+hand:'<path d="M8 12V6a1.5 1.5 0 0 1 3 0v5V4.5a1.5 1.5 0 0 1 3 0V11V6a1.5 1.5 0 0 1 3 0v8c0 4-2 6-6 6-3 0-4-2-6-5l-1-2a1.5 1.5 0 0 1 3-1l1 2"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+atom:'<circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(120 12 12)"/>',
+venus:'<circle cx="12" cy="9" r="4.5"/><path d="M12 13.5V21M9 18h6"/>',
+mars:'<circle cx="10" cy="14" r="5"/><path d="M14 10l6-6M15 4h5v5"/>',
+both:'<circle cx="12" cy="12" r="4"/><path d="M12 16v5M9.5 19h5M15 9l4-4M16 5h3v3"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+sprout:'<path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>'
+};
+function svg(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.star)+'</svg>';}
+
+/* ---------- STENDLAR ---------- */
+var ST=[
+{n:["SPORT PSIXOLOGIYASI","ПСИХОЛОГИЯ СПОРТА","SPORT PSYCHOLOGY"],s:["Tuzilmaviy daraxt-sxema","Структурная древовидная схема","Structural tree diagram"],sh:["Sport psixologiyasi","Психология спорта","Sport psychology"]},
+{n:["PSIXOLOGIYA","ПСИХОЛОГИЯ","PSYCHOLOGY"],s:["Fanlararo bogʻliqlik sxemasi","Схема междисциплинарных связей","Interdisciplinary connections map"],sh:["Psixologiya","Психология","Psychology"]},
+{n:["SPORTCHI SHAXSI — MODEL KOMPONENTLARI","ЛИЧНОСТЬ СПОРТСМЕНА — КОМПОНЕНТЫ МОДЕЛИ","ATHLETE’S PERSONALITY — MODEL COMPONENTS"],s:["Modelli tavsif jadval-sxemasi","Таблица-схема модельной характеристики","Model profile table-diagram"],sh:["Sportchi shaxsi","Личность спортсмена","Athlete’s personality"]},
+{n:["“SPORTCHI — TRENER — PSIXOLOG” TRIADASI","ТРИАДА «СПОРТСМЕН — ТРЕНЕР — ПСИХОЛОГ»","THE “ATHLETE — COACH — PSYCHOLOGIST” TRIAD"],s:["Psixolog faoliyati va yordam shakllari","Деятельность психолога и формы помощи","The psychologist’s work and forms of help"],sh:["Sportchi–trener–psixolog","Спортсмен–тренер–психолог","Athlete–coach–psychologist"]}
+];
+var U={
+brand:["Sport psixologiyasi","Психология спорта","Sport psychology"],
+title:["«Sport psixologiyasi» oʻquv-metodik xonasi","Учебно-методический кабинет «Психология спорта»","“Sport Psychology” teaching and methodology room"],
+sub:["Toʻrt devoriy stendning interaktiv koʻrinishi. Istalgan blok yoki terminni bosing — ilmiy ta’rif ochiladi.","Интерактивная версия четырёх настенных стендов. Нажмите на любой блок или термин — откроется научное определение.","An interactive version of four wall stands. Click any block or term to open its scientific definition."],
+prev:["← Oldingi","← Предыдущий","← Previous"],
+next:["Keyingi →","Следующий →","Next →"],
+search:["Termin qidirish…","Поиск термина…","Search a term…"],
+stand:["Stend","Стенд","Stand"],
+foot:["Sport psixologiyasi oʻquv-metodik xonasi · UZ | RU | EN","Учебно-методический кабинет «Психология спорта» · UZ | RU | EN","Sport Psychology teaching room · UZ | RU | EN"],
+terms:["ta termin","терминов","terms"],stands:["ta stend","стенда","stands"],langs:["3 til","3 языка","3 languages"]
+};
+var CL=[
+"«{t}» tushunchasi",""];
+
+/* ---------- SHABLONLAR ---------- */
+var TP={
+struct:{
+ s:["«{t}» sport psixologiyasining tuzilmaviy tizimidagi bogʻlovchi boʻgʻinlardan biridir: u yuqori darajadagi nazariy qoidalarni konkret amaliy vazifalar bilan bogʻlaydi va fan ichidagi boʻlimlarning oʻzaro uygʻunligini koʻrsatadi. Bu mantiq sportchi tayyorgarligini bir butun tizim sifatida koʻrishga yordam beradi.",
+ "Понятие «{t}» — одно из связующих звеньев структуры психологии спорта: оно соединяет общие теоретические положения с конкретными практическими задачами и показывает согласованность разделов науки. Такая логика помогает рассматривать подготовку спортсмена как целостную систему.",
+ "“{t}” is one of the linking elements in the structure of sport psychology: it connects general theoretical principles with concrete practical tasks and shows how the branches of the science fit together. This logic helps us see an athlete’s preparation as one integrated system."],
+ a:["Amaliyotda ushbu yoʻnalish psixologik tashxis, individual tayyorgarlik rejasini tuzish, trener bilan hamkorlikni tashkil etish va musobaqa davridagi psixologik yordamni rejalashtirishda tayanch boʻlib xizmat qiladi. Natijalar muntazam kuzatuv va test usullari bilan baholanadi.",
+ "На практике это направление служит опорой при психологической диагностике, построении индивидуального плана подготовки, организации взаимодействия с тренером и планировании психологической поддержки в соревновательный период. Результаты оцениваются с помощью регулярных наблюдений и тестов.",
+ "In practice this direction underpins psychological diagnostics, the design of an individual preparation plan, cooperation with the coach and the planning of psychological support during the competitive period. Results are evaluated through regular observation and testing."]},
+disc:{
+ s:["«{t}» yoʻnalishi psixologiya bilan chambarchas bogʻliq boʻlib, sportchi faoliyatini turli tomondan — biologik, ijtimoiy va pedagogik jihatdan — tushunish imkonini beradi. Fanlararo yondashuv xulosalarning ishonchliligini oshiradi va tavsiyalarni aniqroq qiladi.",
+ "Направление «{t}» тесно связано с психологией и позволяет понять деятельность спортсмена с разных сторон — биологической, социальной и педагогической. Междисциплинарный подход повышает надёжность выводов и делает рекомендации точнее.",
+ "“{t}” is closely connected with psychology and makes it possible to understand an athlete’s activity from several sides — biological, social and pedagogical. An interdisciplinary approach raises the reliability of conclusions and makes recommendations more precise."],
+ a:["Sport amaliyotida bu soha boʻyicha bilimlar mutaxassislar jamoasi — trener, vrach, psixolog va tahlilchi — ishida birgalikda qoʻllanadi: tanlov, yuklamani rejalashtirish, tiklanish va musobaqaga tayyorlanishda. Shu tariqa qarorlar sezgiga emas, ilmiy dalillarga tayanadi.",
+ "В спортивной практике знания этой области используются в работе команды специалистов — тренера, врача, психолога и аналитика — при отборе, планировании нагрузки, восстановлении и подготовке к соревнованиям. Так решения опираются не на интуицию, а на научные данные.",
+ "In sport practice, knowledge from this field is used by the team of specialists — coach, physician, psychologist and analyst — in selection, load planning, recovery and competition preparation. Decisions therefore rest on scientific evidence rather than intuition alone."]},
+comp:{
+ s:["«{t}» sportchi shaxsi modelining tarkibiy qismi sifatida shaxsning oʻziga xos tomonini ifodalaydi. Model komponentlarini alohida va oʻzaro bogʻliq holda tahlil qilish sportchining kuchli hamda rivojlantirishni talab qiladigan tomonlarini aniq koʻrsatadi.",
+ "«{t}» как составная часть модели личности спортсмена отражает отдельную сторону личности. Анализ компонентов модели по отдельности и во взаимосвязи чётко показывает сильные стороны спортсмена и те, что требуют развития.",
+ "“{t}”, as part of the athlete personality model, expresses one distinct side of the person. Analysing the model’s components separately and in relation to each other clearly shows the athlete’s strengths and the areas that need development."],
+ a:["Psixolog bu komponentni test, kuzatuv, suhbat va musobaqa faoliyatini tahlil qilish orqali baholaydi, soʻng natijalar asosida modelli tavsif tuzadi. Tavsif trenerga mashgʻulot yuklamasini, jamoadagi oʻrinni va individual rivojlanish yoʻnalishini tanlashda yordam beradi.",
+ "Психолог оценивает этот компонент с помощью тестов, наблюдения, беседы и анализа соревновательной деятельности, затем на основе результатов составляет модельную характеристику. Она помогает тренеру выбирать нагрузку, роль в команде и направление индивидуального развития.",
+ "The psychologist assesses this component through tests, observation, interviews and analysis of competitive activity, then builds a model profile from the results. The profile helps the coach choose the training load, the role in the team and the direction of individual development."]},
+prof:{
+ s:["«{t}» «Sportchi — trener — psixolog» triadasidagi psixolog ishining muhim elementi boʻlib, yordam sifatini va uning ilmiy asoslanganligini belgilaydi. Bunday elementlarning uygʻun ishlashi sportchining ruhiy holatiga barqaror va tizimli taʼsir koʻrsatadi.",
+ "«{t}» — важный элемент работы психолога в триаде «спортсмен — тренер — психолог», определяющий качество помощи и её научную обоснованность. Согласованная работа таких элементов оказывает устойчивое и системное влияние на психическое состояние спортсмена.",
+ "“{t}” is an important element of the psychologist’s work in the “athlete — coach — psychologist” triad, shaping the quality of help and its scientific grounding. When such elements work together they have a steady, systematic effect on the athlete’s mental state."],
+ a:["Amalda u ish rejasini tuzish, usullarni tanlash va natijani baholashda qoʻllanadi. Psixolog sportchi hamda trener bilan hamkorlikda maqsadlarni aniqlaydi, mashgʻulot va musobaqa jarayonini kuzatadi va zarur boʻlsa yondashuvni toʻgʻrilaydi.",
+ "На практике он применяется при составлении плана работы, выборе методов и оценке результата. Психолог совместно со спортсменом и тренером определяет цели, наблюдает за процессом в тренировках и соревнованиях и при необходимости корректирует подход.",
+ "In practice it is used when drawing up a work plan, choosing methods and evaluating results. The psychologist agrees goals with the athlete and the coach, monitors the process in training and competition, and adjusts the approach when needed."]},
+help:{
+ s:["«{t}» psixologik yordam shakllaridan biri boʻlib, sportchining ehtiyoji va holatiga qarab tanlanadi. Yordam turlarini oʻz oʻrnida va ketma-ketlikda qoʻllash muammoning kuchayishini oldini oladi hamda sportchining ish qobiliyatini saqlaydi.",
+ "«{t}» — одна из форм психологической помощи, выбираемая с учётом потребностей и состояния спортсмена. Своевременное и последовательное применение видов помощи предотвращает усугубление проблем и сохраняет работоспособность.",
+ "“{t}” is one of the forms of psychological assistance, chosen according to the athlete’s needs and condition. Applying the types of help at the right time and in the right order prevents problems from escalating and protects performance."],
+ a:["Bu shakl individual yoki guruh koʻrinishida, mashgʻulot yoki musobaqa oldi davrida hamda tiklanish bosqichida oʻtkazilishi mumkin. Mutaxassis maxfiylik, ixtiyoriylik va sportchi manfaatlarini ustun qoʻyish tamoyillariga amal qiladi.",
+ "Эта форма может проводиться индивидуально или в группе, в тренировочный и предсоревновательный период, а также на этапе восстановления. Специалист соблюдает принципы конфиденциальности, добровольности и приоритета интересов спортсмена.",
+ "This form can be delivered individually or in a group, during training or the pre-competition period, and at the recovery stage. The specialist follows the principles of confidentiality, voluntariness and putting the athlete’s interests first."]},
+kg:{
+ s:["Bu vazifa kognitiv sohaga — anglash va tushunishga — taalluqli: «{t}». Sportchi oʻz fikrlari, xulq-atvori va holatlarini ongli tahlil qila boshlagach, ularni boshqarish imkoniyati ham ortadi. Aynan anglash keyingi barcha oʻzgarishlar uchun zamin yaratadi.",
+ "Эта задача относится к когнитивной сфере — осознанию и пониманию: «{t}». Когда спортсмен начинает осознанно анализировать свои мысли, поведение и состояния, растёт и возможность ими управлять. Именно осознание создаёт основу для последующих изменений.",
+ "This task belongs to the cognitive sphere — awareness and understanding: “{t}”. Once athletes begin to analyse their own thoughts, behaviour and states consciously, their ability to manage them grows. Awareness lays the foundation for every later change."],
+ a:["Psixolog uni suhbat, video tahlil, kundalik yuritish va maxsus mashqlar yordamida bajaradi, trener esa mashgʻulot jarayonida olingan xulosalarni mustahkamlashga koʻmaklashadi. Natija — sportchining vaziyatni toʻgʻri baholashi va oʻziga ishonchi.",
+ "Психолог решает её с помощью беседы, видеоанализа, ведения дневника и специальных упражнений, а тренер закрепляет выводы в тренировочном процессе. Результат — верная оценка ситуации спортсменом и уверенность в себе.",
+ "The psychologist works on it through conversation, video analysis, diary keeping and special exercises, while the coach reinforces the conclusions in training. The outcome is an accurate reading of situations and a sense of confidence."]},
+kn:{
+ s:["Bu vazifa konativ (xulq-atvor) sohaga taalluqli: «{t}». Psixologik ish xulq-atvor oʻzgargandagina amaliy samara beradi, chunki sportchi natijani aynan harakatlari bilan koʻrsatadi. Oʻzgarish mashgʻulotda ham, musobaqada ham koʻrinishi kerak.",
+ "Эта задача относится к конативной (поведенческой) сфере: «{t}». Психологическая работа даёт практический эффект лишь тогда, когда меняется поведение, ведь спортсмен показывает результат именно действиями. Изменения должны быть заметны в тренировке и на соревновании.",
+ "This task belongs to the conative (behavioural) sphere: “{t}”. Psychological work yields practical results only when behaviour changes, because athletes show results through their actions. The change should be visible in training and in competition."],
+ a:["Ish rolli va xulq-atvor mashqlari, musobaqa vaziyatlarini modellashtirish hamda qayta aloqa orqali olib boriladi. Samarali harakat usullari takrorlash yoʻli bilan mustahkamlanadi, noadekvat reaksiyalar esa bosqichma-bosqich almashtiriladi.",
+ "Работа ведётся через ролевые и поведенческие упражнения, моделирование соревновательных ситуаций и обратную связь. Эффективные способы действий закрепляются повторением, а неадекватные реакции поэтапно заменяются.",
+ "Work is carried out through role-play and behavioural exercises, simulated competition situations and feedback. Effective ways of acting are consolidated by repetition, and inadequate reactions are replaced step by step."]},
+em:{
+ s:["Bu vazifa emotiv (his-tuygʻu) sohaga taalluqli: «{t}». Hissiy holat sportchining diqqati, qaror qabul qilishi va jismoniy imkoniyatlaridan foydalanishini bevosita belgilaydi, shuning uchun tuygʻular bilan ishlash tayyorgarlikning ajralmas qismidir.",
+ "Эта задача относится к эмотивной (эмоциональной) сфере: «{t}». Эмоциональное состояние напрямую определяет внимание спортсмена, принятие решений и использование физических возможностей, поэтому работа с чувствами — неотъемлемая часть подготовки.",
+ "This task belongs to the emotive (feeling) sphere: “{t}”. Emotional state directly shapes an athlete’s attention, decision-making and use of physical capacities, so working with feelings is an integral part of preparation."],
+ a:["Psixolog xavfsiz va ishonchli muhit yaratadi, sportchi bilan hissiy kechinmalar ustida ishlaydi, nafas olish, relaksatsiya va tasavvur usullaridan foydalanadi. Maqsad — hissiy muvozanat va oʻziga nisbatan samimiy munosabatni shakllantirish.",
+ "Психолог создаёт безопасную доверительную среду, прорабатывает со спортсменом переживания, использует дыхание, релаксацию и образные техники. Цель — эмоциональное равновесие и искреннее отношение спортсмена к себе.",
+ "The psychologist creates a safe, trusting atmosphere, works through emotional experiences with the athlete, and uses breathing, relaxation and imagery techniques. The aim is emotional balance and a more sincere attitude toward oneself."]},
+st:{
+ s:["«{t}» psixolog strategiyasining variantlaridan biri: vaziyat xususiyatiga qarab shu yoʻnalish tanlanadi. Strategiya toʻgʻri tanlansa, sportchi stress sharoitida ham ichki resurslarini saqlab qoladi, keyingi usullar ham shunga mos belgilanadi.",
+ "«{t}» — один из вариантов стратегии психолога: направление выбирается в зависимости от особенностей ситуации. При верном выборе спортсмен сохраняет внутренние ресурсы даже в стрессе, а дальнейшие методы подбираются соответственно.",
+ "“{t}” is one of the options in the psychologist’s strategy: the direction is chosen according to the nature of the situation. When the strategy is chosen well, the athlete keeps inner resources even under stress, and later methods are matched to it."],
+ a:["Qoʻllashdan oldin psixolog vaziyatni tahlil qiladi, sportchi va trener bilan kelishadi, soʻng aniq bosqich va muddatlarga ega reja tuzadi. Samaradorlik takroriy kuzatuv va qayta aloqa orqali tekshirib turiladi.",
+ "Перед применением психолог анализирует ситуацию, договаривается со спортсменом и тренером, затем составляет план с чёткими этапами и сроками. Эффективность проверяется повторными наблюдениями и обратной связью.",
+ "Before applying it, the psychologist analyses the situation, agrees the plan with the athlete and coach, and then sets out clear stages and deadlines. Effectiveness is checked through repeated observation and feedback."]}
+};
+var CLOSE=[
+"Ushbu termin «{s}» stendida joylashgan; uning boshqa tushunchalar bilan oʻzaro aloqasini sxemadagi chiziqlar va qoʻshni bloklar orqali kuzatish mumkin.",
+"Этот термин размещён на стенде «{s}»; его связи с другими понятиями можно проследить по линиям и соседним блокам схемы.",
+"This term appears on the stand “{s}”; its links with other concepts can be traced through the lines and neighbouring blocks of the diagram."];
+
+/* ---------- TERMINLAR: [id, stend, shablon, ikonka, uzN, ruN, enN, uzE, ruE, enE] ---------- */
+var R=[
+/* 1-STEND */
+["s1root",0,"struct","tree","SPORT PSIXOLOGIYASI","ПСИХОЛОГИЯ СПОРТА","SPORT PSYCHOLOGY",
+"Sport psixologiyasi — sport faoliyati sharoitida inson ruhiyatining paydo boʻlishi, rivojlanishi va namoyon boʻlish qonuniyatlarini oʻrganuvchi amaliy psixologiya sohasi. U sportchi shaxsini hamda mashgʻulot va musobaqa jarayonini birgalikda tahlil qiladi.",
+"Психология спорта — прикладная область психологии, изучающая закономерности возникновения, развития и проявления психики человека в условиях спортивной деятельности. Она анализирует личность спортсмена и процесс тренировок и соревнований в единстве.",
+"Sport psychology is an applied field of psychology that studies how the human psyche emerges, develops and manifests under the conditions of sport. It analyses the athlete’s personality together with the process of training and competition."],
+["s1a",0,"struct","person","SPORTCHI PSIXOLOGIYASI","ПСИХОЛОГИЯ СПОРТСМЕНА","ATHLETE PSYCHOLOGY",
+"Sportchi psixologiyasi sportchining shaxsiy xususiyatlari, ehtiyojlari, motivlari, hissiy holatlari va ruhiy sifatlarini oʻrganadi. Uning maqsadi sportchini chuqur tushunish va individual rivojlanish yoʻlini aniqlashdir.",
+"Психология спортсмена изучает личностные особенности, потребности, мотивы, эмоциональные состояния и психические качества спортсмена. Её цель — глубокое понимание спортсмена и определение индивидуального пути развития.",
+"Athlete psychology studies the athlete’s personal characteristics, needs, motives, emotional states and mental qualities. Its aim is a deep understanding of the athlete and the identification of an individual path of development."],
+["s1b",0,"struct","flag","SPORT FAOLIYATI PSIXOLOGIYASI","ПСИХОЛОГИЯ СПОРТИВНОЙ ДЕЯТЕЛЬНОСТИ","PSYCHOLOGY OF SPORT ACTIVITY",
+"Sport faoliyati psixologiyasi mashgʻulot va musobaqa faoliyatining psixologik tuzilishini, uning talablarini, bosqichlarini va sportchi ruhiyatiga taʼsirini oʻrganadi.",
+"Психология спортивной деятельности изучает психологическую структуру тренировочной и соревновательной деятельности, её требования, этапы и влияние на психику спортсмена.",
+"The psychology of sport activity studies the psychological structure of training and competitive activity, its demands, its stages and its influence on the athlete’s psyche."],
+["s1c",0,"struct","layers","SPORT FAOLIYATI PSIXOLOGIYASINING UMUMIY PSIXOLOGIK TAHLILI","ОБЩИЙ ПСИХОЛОГИЧЕСКИЙ АНАЛИЗ СПОРТИВНОЙ ДЕЯТЕЛЬНОСТИ","GENERAL PSYCHOLOGICAL ANALYSIS OF SPORT ACTIVITY",
+"Umumiy psixologik tahlil barcha sport turlariga xos faoliyat xususiyatlarini — maqsad, motiv, harakat, nazorat va baholash komponentlarini — aniqlaydi.",
+"Общий психологический анализ выявляет особенности деятельности, свойственные всем видам спорта, — цель, мотив, действие, контроль и оценку.",
+"General psychological analysis identifies the features of activity common to all sports — goal, motive, action, control and evaluation."],
+["s1d",0,"struct","compass","TANLANGAN SPORT TURINING PSIXOLOGIK TAHLILI","ПСИХОЛОГИЧЕСКИЙ АНАЛИЗ ВЫБРАННОГО ВИДА СПОРТА","PSYCHOLOGICAL ANALYSIS OF THE CHOSEN SPORT",
+"Bu tahlil muayyan sport turining oʻziga xos talablarini — harakat tezligi, aniqlik, chidamlilik, jamoaviylik, xavf va musobaqa sharoitini — psixologik jihatdan tavsiflaydi.",
+"Этот анализ психологически описывает специфические требования конкретного вида спорта: скорость движений, точность, выносливость, командность, риск и условия соревнований.",
+"This analysis describes, in psychological terms, the specific demands of a given sport: speed of movement, accuracy, endurance, teamwork, risk and competitive conditions."],
+["s1e",0,"struct","star","SPORTCHINING MAXSUS SIFATLARI","СПЕЦИАЛЬНЫЕ КАЧЕСТВА СПОРТСМЕНА","SPECIAL QUALITIES OF THE ATHLETE",
+"Maxsus sifatlar — sport turi talab qiladigan va mashgʻulotlarda shakllanadigan ruhiy sifatlar: vaqt, masofa va harakatni his qilish, muvozanat hissi, raqib harakatini oldindan sezish va boshqalar.",
+"Специальные качества — психические качества, которых требует вид спорта и которые формируются в тренировках: чувство времени, дистанции и движения, чувство равновесия, предвидение действий соперника и другие.",
+"Special qualities are the mental qualities that a sport demands and that develop through training: a sense of time, distance and movement, balance, anticipation of the opponent’s actions and others."],
+["s1f",0,"struct","heart","SPORTCHI SHAXSINING UMUMIY XARAKTER QIRRALARI","ОБЩИЕ ЧЕРТЫ ХАРАКТЕРА ЛИЧНОСТИ СПОРТСМЕНА","GENERAL CHARACTER TRAITS OF THE ATHLETE’S PERSONALITY",
+"Umumiy xarakter qirralari — sportchining kundalik hayotida ham, sportda ham barqaror namoyon boʻladigan fazilatlar: qatʼiyatlilik, mehnatsevarlik, intizom, maqsadga intilish, jasorat va javobgarlik.",
+"Общие черты характера — устойчивые качества, проявляющиеся у спортсмена и в повседневной жизни, и в спорте: настойчивость, трудолюбие, дисциплинированность, целеустремлённость, смелость и ответственность.",
+"General character traits are the stable qualities an athlete shows both in everyday life and in sport: persistence, hard work, discipline, determination, courage and responsibility."],
+["s1g",0,"struct","book","OʻQISH VA TRENEROVKANING PSIXOLOGIK ASOSLARI","ПСИХОЛОГИЧЕСКИЕ ОСНОВЫ ОБУЧЕНИЯ И ТРЕНИРОВКИ","PSYCHOLOGICAL FOUNDATIONS OF LEARNING AND TRAINING",
+"Oʻqish va trenerovkaning psixologik asoslari harakat koʻnikmalarini oʻzlashtirish, takrorlash, mustahkamlash va avtomatlashtirish qonuniyatlarini hamda yuklamaga ruhiy moslashuvni oʻz ichiga oladi.",
+"Психологические основы обучения и тренировки включают закономерности освоения, повторения, закрепления и автоматизации двигательных навыков, а также психическую адаптацию к нагрузке.",
+"The psychological foundations of learning and training include the laws of acquiring, repeating, consolidating and automating motor skills, as well as mental adaptation to training load."],
+["s1h",0,"struct","sprout","SPORTCHINI TARBIYALASHNING PSIXOLOGIK ASOSLARI","ПСИХОЛОГИЧЕСКИЕ ОСНОВЫ ВОСПИТАНИЯ СПОРТСМЕНА","PSYCHOLOGICAL FOUNDATIONS OF ATHLETE UPBRINGING",
+"Tarbiyaning psixologik asoslari oʻzini anglash, axloqiy qadriyatlar, adolat, hamkorlik hamda gʻalaba va magʻlubiyatga toʻgʻri munosabatni shakllantirish usullarini oʻz ichiga oladi.",
+"Психологические основы воспитания включают способы формирования самосознания, нравственных ценностей, справедливости, сотрудничества и правильного отношения к победе и поражению.",
+"The psychological foundations of upbringing cover ways of forming self-awareness, moral values, fairness, cooperation and a healthy attitude to victory and defeat."],
+["s1i",0,"struct","target","SPORT MAHORATINING PSIXOLOGIK ASOSLARI","ПСИХОЛОГИЧЕСКИЕ ОСНОВЫ СПОРТИВНОГО МАСТЕРСТВА","PSYCHOLOGICAL FOUNDATIONS OF SPORTS MASTERY",
+"Sport mahoratining psixologik asoslari — texnik-taktik tayyorgarlik, ruhiy barqarorlik va tajriba uygʻunligi, yaʼni yuqori natijani barqaror koʻrsatish qobiliyatining ichki mexanizmlaridir.",
+"Психологические основы спортивного мастерства — это единство технико-тактической подготовки, психической устойчивости и опыта, то есть внутренние механизмы способности стабильно показывать высокий результат.",
+"The psychological foundations of sports mastery are the unity of technical-tactical preparation, mental stability and experience — the inner mechanisms of the ability to deliver high results consistently."],
+/* 2-STEND */
+["s2c",1,"disc","brain","PSIXOLOGIYA","ПСИХОЛОГИЯ","PSYCHOLOGY",
+"Psixologiya — ruhiyatning faktlari, qonuniyatlari va mexanizmlarini oʻrganuvchi fan. Sportda u sportchining fikrlash, his qilish va harakat qilish jarayonlarini tushuntirib, boshqa fanlarni bir tizimga bogʻlovchi markaz vazifasini bajaradi.",
+"Психология — наука о фактах, закономерностях и механизмах психики. В спорте она объясняет процессы мышления, чувств и действий спортсмена и служит центром, объединяющим другие науки в единую систему.",
+"Psychology is the science of the facts, laws and mechanisms of the psyche. In sport it explains the athlete’s thinking, feeling and acting, and serves as the hub that joins other sciences into one system."],
+["s2an",1,"disc","chart","SPORT ANALITIKASI","СПОРТИВНАЯ АНАЛИТИКА","SPORTS ANALYTICS",
+"Sport analitikasi mashgʻulot va musobaqa maʼlumotlarini toʻplab, statistik usullar bilan tahlil qiladi va qarorlar uchun dalillar beradi.",
+"Спортивная аналитика собирает данные тренировок и соревнований, анализирует их статистическими методами и даёт основания для решений.",
+"Sports analytics collects training and competition data, analyses it with statistical methods and supplies evidence for decisions."],
+["s2pa",1,"disc","star","PARALIMPIYA","ПАРАЛИМПИЙСТВО","PARALYMPICS",
+"Paralimpiya — nogironligi boʻlgan sportchilarning yuqori darajadagi sportidir; psixologiya bu yerda motivatsiya, oʻzini qabul qilish va ijtimoiy moslashuvni qoʻllab-quvvatlaydi.",
+"Паралимпийство — спорт высших достижений для спортсменов с инвалидностью; психология здесь поддерживает мотивацию, самопринятие и социальную адаптацию.",
+"The Paralympic movement is elite sport for athletes with disabilities; psychology here supports motivation, self-acceptance and social adaptation."],
+["s2ap",1,"disc","hand","ADAPTIV JISMONIY TARBIYA VA SPORT","АДАПТИВНАЯ ФИЗИЧЕСКАЯ КУЛЬТУРА И СПОРТ","ADAPTIVE PHYSICAL EDUCATION AND SPORT",
+"Adaptiv jismoniy tarbiya va sport salomatligida cheklovlari boʻlgan shaxslarning imkoniyatlariga moslashtirilgan mashgʻulotlar tizimidir.",
+"Адаптивная физическая культура и спорт — система занятий, приспособленных к возможностям людей с ограничениями здоровья.",
+"Adaptive physical education and sport is a system of activity tailored to the capabilities of people with health limitations."],
+["s2sm",1,"disc","cross","SPORT TIBBIYOTI","СПОРТИВНАЯ МЕДИЦИНА","SPORTS MEDICINE",
+"Sport tibbiyoti sportchilar salomatligini kuzatish, jarohatlarning oldini olish, davolash va tiklanish masalalari bilan shugʻullanadi.",
+"Спортивная медицина занимается наблюдением за здоровьем спортсменов, профилактикой и лечением травм и восстановлением.",
+"Sports medicine deals with monitoring athletes’ health, preventing and treating injuries and managing recovery."],
+["s2pg",1,"disc","dna","PSIXOGENETIKA","ПСИХОГЕНЕТИКА","PSYCHOGENETICS",
+"Psixogenetika psixik xususiyatlardagi individual farqlarning irsiy va muhit omillariga bogʻliqligini oʻrganadi.",
+"Психогенетика изучает зависимость индивидуальных различий психических свойств от наследственных факторов и среды.",
+"Psychogenetics studies how individual differences in mental traits depend on hereditary and environmental factors."],
+["s2ge",1,"disc","dna","GENETIKA","ГЕНЕТИКА","GENETICS",
+"Genetika irsiyat va oʻzgaruvchanlik qonuniyatlarini oʻrganadi; sportda u qobiliyatlar va jismoniy imkoniyatlarning tugʻma asoslarini tushunishga yordam beradi.",
+"Генетика изучает закономерности наследственности и изменчивости; в спорте она помогает понять врождённые основы способностей и физических возможностей.",
+"Genetics studies the laws of heredity and variation; in sport it helps explain the innate basis of abilities and physical capacities."],
+["s2pl",1,"disc","chat","PSIXOLINGVISTIKA","ПСИХОЛИНГВИСТИКА","PSYCHOLINGUISTICS",
+"Psixolingvistika nutq va tilning ruhiy jarayonlar bilan aloqasini oʻrganadi; trener koʻrsatmalarini tushunish va muloqot sifatiga aloqador.",
+"Психолингвистика изучает связь речи и языка с психическими процессами; она важна для понимания указаний тренера и качества общения.",
+"Psycholinguistics studies the link between speech, language and mental processes; it matters for understanding coaching instructions and the quality of communication."],
+["s2dp",1,"disc","puzzle","DIFFERENTSIAL PSIXOLOGIYA","ДИФФЕРЕНЦИАЛЬНАЯ ПСИХОЛОГИЯ","DIFFERENTIAL PSYCHOLOGY",
+"Differentsial psixologiya odamlar oʻrtasidagi individual va guruhiy psixologik farqlarni, ularning sabablari va oqibatlarini oʻrganadi.",
+"Дифференциальная психология изучает индивидуальные и групповые психологические различия между людьми, их причины и следствия.",
+"Differential psychology studies individual and group psychological differences between people, their causes and consequences."],
+["s2sp",1,"disc","hand","MAXSUS PSIXOLOGIYA","СПЕЦИАЛЬНАЯ ПСИХОЛОГИЯ","SPECIAL PSYCHOLOGY",
+"Maxsus psixologiya rivojlanishida va faoliyatida xususiyatlari boʻlgan shaxslarning ruhiyatini oʻrganib, ularga yordam usullarini ishlab chiqadi.",
+"Специальная психология изучает психику людей с особенностями развития и деятельности и разрабатывает способы помощи им.",
+"Special psychology studies the psyche of people with developmental or functional particularities and develops ways of helping them."],
+["s2mp",1,"disc","cross","TIBBIY PSIXOLOGIYA","МЕДИЦИНСКАЯ ПСИХОЛОГИЯ","MEDICAL PSYCHOLOGY",
+"Tibbiy psixologiya kasallik, davolash va tiklanish jarayonida bemor ruhiyatining oʻzgarishlarini, shifokor bilan munosabatni oʻrganadi.",
+"Медицинская психология изучает изменения психики человека в ходе болезни, лечения и восстановления, а также отношения с врачом.",
+"Medical psychology studies changes in a person’s psyche during illness, treatment and recovery, and the relationship with the doctor."],
+["s2kp",1,"disc","pulse","KLINIK PSIXOLOGIYA","КЛИНИЧЕСКАЯ ПСИХОЛОГИЯ","CLINICAL PSYCHOLOGY",
+"Klinik psixologiya ruhiy buzilishlar va chegaraviy holatlarni baholash, tashxislash va psixologik vositalar bilan davolashga yordam berishni oʻrganadi.",
+"Клиническая психология изучает оценку и диагностику психических нарушений и пограничных состояний и помощь при них психологическими средствами.",
+"Clinical psychology covers the assessment and diagnosis of mental disorders and borderline states and helping with them by psychological means."],
+["s2pt",1,"disc","heart","PSIXOTERAPIYA","ПСИХОТЕРАПИЯ","PSYCHOTHERAPY",
+"Psixoterapiya — psixologik vositalar bilan ruhiy va psixosomatik muammolarni bartaraf etishga qaratilgan tizimli davolash usullari majmuasi.",
+"Психотерапия — комплекс системных методов лечения, направленных на преодоление психических и психосоматических проблем психологическими средствами.",
+"Psychotherapy is a set of systematic treatment methods that address mental and psychosomatic problems by psychological means."],
+["s2cn",1,"disc","brain","MARKAZIY NERV SISTEMASI","ЦЕНТРАЛЬНАЯ НЕРВНАЯ СИСТЕМА","CENTRAL NERVOUS SYSTEM",
+"Markaziy nerv sistemasi bosh va orqa miyadan iborat boʻlib, sezgilarni qayta ishlaydi, harakatlarni boshqaradi va barcha ruhiy jarayonlarning asosini tashkil etadi.",
+"Центральная нервная система состоит из головного и спинного мозга, обрабатывает ощущения, управляет движениями и составляет основу всех психических процессов.",
+"The central nervous system consists of the brain and spinal cord; it processes sensations, controls movement and underlies all mental processes."],
+["s2bp",1,"disc","sprout","BIOPSIXOLOGIYA","БИОПСИХОЛОГИЯ","BIOPSYCHOLOGY",
+"Biopsixologiya xulq-atvor va ruhiyatning biologik asoslarini — miya, gormonlar va evolyutsion mexanizmlarni — oʻrganadi.",
+"Биопсихология изучает биологические основы поведения и психики — мозг, гормоны и эволюционные механизмы.",
+"Biopsychology studies the biological basis of behaviour and the psyche — the brain, hormones and evolutionary mechanisms."],
+["s2sf",1,"disc","pulse","SPORT FIZIOLOGIYASI","ФИЗИОЛОГИЯ СПОРТА","SPORTS PHYSIOLOGY",
+"Sport fiziologiyasi jismoniy yuklama paytida organizmda sodir boʻladigan oʻzgarishlarni va moslashuv qonuniyatlarini oʻrganadi.",
+"Физиология спорта изучает изменения в организме при физической нагрузке и закономерности адаптации.",
+"Sports physiology studies the changes in the body during physical load and the laws of adaptation."],
+["s2pf",1,"disc","atom","PSIXOFIZIOLOGIYA","ПСИХОФИЗИОЛОГИЯ","PSYCHOPHYSIOLOGY",
+"Psixofiziologiya ruhiy jarayonlar va fiziologik koʻrsatkichlar (yurak urishi, miya faolligi, teri qarshiligi) oʻrtasidagi bogʻliqlikni oʻrganadi.",
+"Психофизиология изучает связь психических процессов с физиологическими показателями — пульсом, активностью мозга, сопротивлением кожи.",
+"Psychophysiology studies the relationship between mental processes and physiological indicators such as heart rate, brain activity and skin resistance."],
+["s2so",1,"disc","team","IJTIMOIY PSIXOLOGIYA","СОЦИАЛЬНАЯ ПСИХОЛОГИЯ","SOCIAL PSYCHOLOGY",
+"Ijtimoiy psixologiya insonning boshqalar bilan muloqoti, guruhlardagi xulq-atvori va ijtimoiy taʼsir qonuniyatlarini oʻrganadi.",
+"Социальная психология изучает общение человека с другими, его поведение в группах и закономерности социального влияния.",
+"Social psychology studies people’s interaction with others, behaviour in groups and the laws of social influence."],
+["s2tm",1,"disc","team","SPORT JAMOASI","СПОРТИВНАЯ КОМАНДА","SPORTS TEAM",
+"Sport jamoasi umumiy maqsad, rollar va qoidalar bilan birlashgan guruh boʻlib, uning psixologik iqlimi natijaga bevosita taʼsir qiladi.",
+"Спортивная команда — группа, объединённая общей целью, ролями и правилами; её психологический климат напрямую влияет на результат.",
+"A sports team is a group united by a shared goal, roles and rules; its psychological climate directly affects results."],
+["s2ps",1,"disc","person","SHAXS PSIXOLOGIYASI","ПСИХОЛОГИЯ ЛИЧНОСТИ","PERSONALITY PSYCHOLOGY",
+"Shaxs psixologiyasi shaxsning tuzilishi, rivojlanishi, motivlari va xususiyatlarining oʻzaro bogʻliqligini oʻrganadi.",
+"Психология личности изучает структуру, развитие, мотивы и свойства личности и их взаимосвязь.",
+"Personality psychology studies the structure and development of personality, its motives and traits, and how they interrelate."],
+["s2pk",1,"disc","gear","PSIXOKORREKSIYA","ПСИХОКОРРЕКЦИЯ","PSYCHOCORRECTION",
+"Psixokorreksiya — ruhiy rivojlanish yoki xulq-atvordagi nomaqbul jihatlarni maxsus usullar bilan tuzatishga qaratilgan faoliyat.",
+"Психокоррекция — деятельность, направленная на исправление нежелательных особенностей психического развития или поведения специальными методами.",
+"Psychocorrection is activity aimed at correcting undesirable features of mental development or behaviour with special methods."],
+["s2pn",1,"disc","gear","PSIXOTEXNOLOGIYA","ПСИХОТЕХНОЛОГИЯ","PSYCHOTECHNOLOGY",
+"Psixotexnologiya ruhiy holat va xulq-atvorga maqsadli taʼsir qilishning ilmiy asoslangan usul va texnikalari tizimidir.",
+"Психотехнология — система научно обоснованных методов и приёмов целенаправленного воздействия на психическое состояние и поведение.",
+"Psychotechnology is a system of scientifically grounded methods and techniques for purposefully influencing mental state and behaviour."],
+["s2pc",1,"disc","chat","PSIXOKONSULTATSIYA","ПСИХОКОНСУЛЬТИРОВАНИЕ","PSYCHOCOUNSELLING",
+"Psixokonsultatsiya — psixolog bilan suhbat orqali shaxsga oʻz muammosini tushunish va yechim topishda yordam berish jarayoni.",
+"Психоконсультирование — процесс помощи человеку в понимании своей проблемы и поиске решения через беседу с психологом.",
+"Psychocounselling is the process of helping a person understand a problem and find a solution through conversation with a psychologist."],
+["s2pd",1,"disc","book","PEDAGOGIK PSIXOLOGIYA","ПЕДАГОГИЧЕСКАЯ ПСИХОЛОГИЯ","EDUCATIONAL PSYCHOLOGY",
+"Pedagogik psixologiya oʻqitish va tarbiyalashning psixologik qonuniyatlarini, oʻquvchi va oʻqituvchi oʻrtasidagi munosabatni oʻrganadi.",
+"Педагогическая психология изучает психологические закономерности обучения и воспитания и отношения между обучающим и обучаемым.",
+"Educational psychology studies the psychological laws of teaching and upbringing and the relationship between teacher and learner."],
+["s2lp",1,"disc","clock","MEHNAT PSIXOLOGIYASI","ПСИХОЛОГИЯ ТРУДА","WORK PSYCHOLOGY",
+"Mehnat psixologiyasi kasbiy faoliyatning psixologik xususiyatlarini, charchoq, ish qobiliyati va kasbiy moslashuvni oʻrganadi.",
+"Психология труда изучает психологические особенности профессиональной деятельности, утомление, работоспособность и профессиональную адаптацию.",
+"Work psychology studies the psychological features of professional activity, fatigue, work capacity and occupational adaptation."],
+["s2gp",1,"disc","team","GURUHLAR PSIXOLOGIYASI","ПСИХОЛОГИЯ ГРУПП","GROUP PSYCHOLOGY",
+"Guruhlar psixologiyasi guruhning shakllanishi, ichki tuzilishi, yetakchilik va guruh dinamikasini oʻrganadi.",
+"Психология групп изучает формирование группы, её внутреннюю структуру, лидерство и групповую динамику.",
+"Group psychology studies how groups form, their inner structure, leadership and group dynamics."],
+["s2mg",1,"disc","compass","BOSHQARUV PSIXOLOGIYASI","ПСИХОЛОГИЯ УПРАВЛЕНИЯ","MANAGEMENT PSYCHOLOGY",
+"Boshqaruv psixologiyasi odamlar va jamoalarni boshqarishning psixologik qonuniyatlari, qaror qabul qilish va rahbarlik uslublarini oʻrganadi.",
+"Психология управления изучает психологические закономерности управления людьми и коллективами, принятие решений и стили руководства.",
+"Management psychology studies the psychological laws of managing people and teams, decision-making and leadership styles."],
+["s2ld",1,"disc","flag","RAHBAR PSIXOLOGIYASI","ПСИХОЛОГИЯ РУКОВОДИТЕЛЯ","LEADER PSYCHOLOGY",
+"Rahbar psixologiyasi rahbar shaxsining xususiyatlari, mas'uliyati va unga boʻysunuvchilar bilan munosabat uslublarini oʻrganadi.",
+"Психология руководителя изучает личность руководителя, его ответственность и стили взаимодействия с подчинёнными.",
+"Leader psychology studies the leader’s personality, responsibility and style of relating to subordinates."],
+["s2pr",1,"disc","bolt","PSIXOLOGIK TRENING","ПСИХОЛОГИЧЕСКИЙ ТРЕНИНГ","PSYCHOLOGICAL TRAINING",
+"Psixologik trening — faol oʻyin, mashq va muhokama orqali bilim, koʻnikma va munosabatlarni rivojlantiradigan guruhiy yoki individual ish shakli.",
+"Психологический тренинг — групповая или индивидуальная форма работы, развивающая знания, навыки и отношения через активные игры, упражнения и обсуждение.",
+"Psychological training is a group or individual form of work that develops knowledge, skills and attitudes through active games, exercises and discussion."],
+["s2pe",1,"disc","book","SPORT PEDAGOGIKASI","СПОРТИВНАЯ ПЕДАГОГИКА","SPORTS PEDAGOGY",
+"Sport pedagogikasi sportchini oʻqitish, tarbiyalash va tayyorlashning qonuniyatlari, tamoyillari va usullarini oʻrganadi.",
+"Спортивная педагогика изучает закономерности, принципы и методы обучения, воспитания и подготовки спортсмена.",
+"Sports pedagogy studies the laws, principles and methods of teaching, educating and preparing the athlete."],
+["s2so2",1,"disc","users","SPORT SOTSIOLOGIYASI","СОЦИОЛОГИЯ СПОРТА","SPORTS SOCIOLOGY",
+"Sport sotsiologiyasi sportning jamiyatdagi oʻrnini, ijtimoiy vazifalarini va sport bilan shugʻullanishga taʼsir etuvchi ijtimoiy omillarni oʻrganadi.",
+"Социология спорта изучает место спорта в обществе, его социальные функции и социальные факторы, влияющие на занятия спортом.",
+"Sports sociology studies the place of sport in society, its social functions and the social factors that influence participation."],
+["s2sg",1,"disc","shield","SPORT GIGIYENASI","ГИГИЕНА СПОРТА","SPORTS HYGIENE",
+"Sport gigiyenasi mashgʻulot sharoitlari, ovqatlanish, kun tartibi va tiklanish tadbirlarining salomatlikka taʼsirini oʻrganadi.",
+"Гигиена спорта изучает влияние условий тренировок, питания, режима дня и восстановительных мероприятий на здоровье.",
+"Sports hygiene studies how training conditions, nutrition, daily routine and recovery measures affect health."],
+["s2mn",1,"disc","chart","SPORT MENEJMENTI","СПОРТИВНЫЙ МЕНЕДЖМЕНТ","SPORTS MANAGEMENT",
+"Sport menejmenti sport tashkilotlari, tadbirlar va resurslarni rejalashtirish, tashkil etish va boshqarish bilan shugʻullanadi.",
+"Спортивный менеджмент занимается планированием, организацией и управлением спортивными организациями, мероприятиями и ресурсами.",
+"Sports management deals with planning, organising and running sports organisations, events and resources."],
+/* 3-STEND */
+["s3r",2,"comp","person","SPORTCHI SHAXSI","ЛИЧНОСТЬ СПОРТСМЕНА","ATHLETE’S PERSONALITY",
+"Sportchi shaxsi — sport faoliyati jarayonida shakllanadigan va unda namoyon boʻladigan biologik, psixologik va ijtimoiy xususiyatlarning yaxlit tizimi.",
+"Личность спортсмена — целостная система биологических, психологических и социальных свойств, формирующихся в спортивной деятельности и проявляющихся в ней.",
+"The athlete’s personality is an integrated system of biological, psychological and social traits that forms in and shows itself through sport activity."],
+["s3m",2,"comp","layers","MODEL KOMPONENTLARI","КОМПОНЕНТЫ МОДЕЛИ","MODEL COMPONENTS",
+"Model komponentlari sportchi shaxsini tavsiflovchi olti asosiy blok: xulq-atvor, motivatsiya, intellekt, his-irodaviy sohalar, kommunikatsiya va gender.",
+"Компоненты модели — шесть основных блоков, описывающих личность спортсмена: поведение, мотивация, интеллект, эмоционально-волевая сфера, коммуникация и гендер.",
+"The model components are six main blocks describing the athlete’s personality: behaviour, motivation, intellect, emotional-volitional sphere, communication and gender."],
+["s3d",2,"comp","target","MODELLI TAVSIF","МОДЕЛЬНАЯ ХАРАКТЕРИСТИКА","MODEL PROFILE",
+"Modelli tavsif — sportchining barcha komponentlar boʻyicha koʻrsatkichlarini ideal yoki talab etilgan modelga taqqoslab tuzilgan yagona psixologik portretdir.",
+"Модельная характеристика — единый психологический портрет спортсмена, составленный по показателям всех компонентов в сопоставлении с идеальной или требуемой моделью.",
+"A model profile is a single psychological portrait of the athlete, built from indicators across all components and compared with an ideal or required model."],
+["c1",2,"comp","gear","XULQ-ATVORLI","ПОВЕДЕНЧЕСКИЙ","BEHAVIOURAL",
+"Xulq-atvorli komponent sportchining barqaror, koʻpincha tugʻma asosga ega xususiyatlari — nerv sistemasi tipi, temperament va xarakterni birlashtiradi.",
+"Поведенческий компонент объединяет устойчивые, часто врождённые по своей основе свойства спортсмена — тип нервной системы, темперамент и характер.",
+"The behavioural component combines the athlete’s stable, often innately based traits — nervous system type, temperament and character."],
+["c2",2,"comp","flag","MOTIVATSIYA","МОТИВАЦИЯ","MOTIVATION",
+"Motivatsiya — sportchini faoliyatga undaydigan, uning yoʻnalishi, faolligi va barqarorligini belgilaydigan ichki va tashqi sabablar tizimi.",
+"Мотивация — система внутренних и внешних побуждений, определяющих направленность, активность и устойчивость деятельности спортсмена.",
+"Motivation is the system of inner and outer drives that determine the direction, activity and persistence of the athlete’s effort."],
+["c3",2,"comp","brain","INTELLEKTUAL","ИНТЕЛЛЕКТУАЛЬНЫЙ","INTELLECTUAL",
+"Intellektual komponent sport faoliyatini ta’minlovchi bilish jarayonlari — psixomotorika, idrok, xotira, diqqat va tafakkurni qamrab oladi.",
+"Интеллектуальный компонент охватывает познавательные процессы, обеспечивающие спортивную деятельность, — психомоторику, восприятие, память, внимание и мышление.",
+"The intellectual component covers the cognitive processes that support sport activity — psychomotor skills, perception, memory, attention and thinking."],
+["c4",2,"comp","heart","HISSIY-IRODAVIY","ЭМОЦИОНАЛЬНО-ВОЛЕВОЙ","EMOTIONAL-VOLITIONAL",
+"Hissiy-irodaviy komponent sportchining his-tuygʻularini boshqarish, qiyinchiliklarni yengish va maqsad sari qatʼiyat bilan borish qobiliyatini ifodalaydi.",
+"Эмоционально-волевой компонент выражает способность спортсмена управлять чувствами, преодолевать трудности и настойчиво идти к цели.",
+"The emotional-volitional component expresses the athlete’s ability to manage feelings, overcome difficulties and pursue goals with determination."],
+["c5",2,"comp","chat","KOMMUNIKATIV","КОММУНИКАТИВНЫЙ","COMMUNICATIVE",
+"Kommunikativ komponent sportchining trener, hamkor va raqiblar bilan oʻzaro munosabatlari va muloqot madaniyatini tavsiflaydi.",
+"Коммуникативный компонент характеризует взаимоотношения спортсмена с тренером, партнёрами и соперниками и культуру общения.",
+"The communicative component characterises the athlete’s relationships with the coach, teammates and rivals and the culture of communication."],
+["c6",2,"comp","both","GENDER","ГЕНДЕР","GENDER",
+"Gender — shaxsning ijtimoiy-psixologik jinsiy roli: u sportchining oʻzini qanday idrok etishi va xulq-atvor uslubiga taʼsir qiladi.",
+"Гендер — социально-психологическая половая роль личности: она влияет на то, как спортсмен воспринимает себя и на его стиль поведения.",
+"Gender is the person’s socio-psychological sex role; it affects how athletes perceive themselves and their style of behaviour."],
+["nt",2,"comp","pulse","NERV SISTEMASI TIPI","ТИП НЕРВНОЙ СИСТЕМЫ","NERVOUS SYSTEM TYPE",
+"Nerv sistemasi tipi nerv jarayonlarining kuchi, harakatchanligi va muvozanatidan iborat tugʻma xususiyat boʻlib, stressga chidamlilik va yuklamaga moslashuvga taʼsir qiladi.",
+"Тип нервной системы — врождённое свойство, определяемое силой, подвижностью и уравновешенностью нервных процессов; он влияет на стрессоустойчивость и адаптацию к нагрузке.",
+"Nervous system type is an innate property defined by the strength, mobility and balance of nervous processes; it influences stress resistance and adaptation to load."],
+["tm",2,"comp","bolt","TEMPERAMENT","ТЕМПЕРАМЕНТ","TEMPERAMENT",
+"Temperament xulq-atvorning dinamik tomoni — faollik, tezlik, hissiy qoʻzgʻalish va sezuvchanlik darajasi — boʻlib, sportchining reaksiya uslubini belgilaydi.",
+"Темперамент — динамическая сторона поведения: активность, скорость, эмоциональная возбудимость и чувствительность; он определяет стиль реагирования спортсмена.",
+"Temperament is the dynamic side of behaviour — activity, speed, emotional excitability and sensitivity — and it sets the athlete’s style of reacting."],
+["ch",2,"comp","star","XARAKTER","ХАРАКТЕР","CHARACTER",
+"Xarakter — shaxsning faoliyat va munosabatlarda mustahkamlangan, barqaror xususiyatlari: qatʼiyat, intizom, mas’uliyat, halollik va boshqalar.",
+"Характер — закреплённые в деятельности и отношениях устойчивые черты личности: настойчивость, дисциплина, ответственность, честность и другие.",
+"Character is the set of stable personality traits fixed in activity and relationships: persistence, discipline, responsibility, honesty and others."],
+["in",2,"comp","heart","SPORT TURIGA QIZIQISH","ИНТЕРЕС К ВИДУ СПОРТА","INTEREST IN THE SPORT",
+"Sport turiga qiziqish sportchining tanlangan faoliyatga barqaror, ijobiy hissiy yoʻnalganligi boʻlib, uzoq muddatli mehnat uchun asosiy ichki quvvat manbaidir.",
+"Интерес к виду спорта — устойчивая положительная эмоциональная направленность спортсмена на выбранную деятельность, основной внутренний источник энергии для долгого труда.",
+"Interest in the sport is the athlete’s stable, positive emotional orientation toward the chosen activity and the main inner source of energy for long-term effort."],
+["as",2,"comp","target","DAʼVOGARLIK DARAJASI","УРОВЕНЬ ПРИТЯЗАНИЙ","LEVEL OF ASPIRATION",
+"Daʼvogarlik darajasi — sportchining erishmoqchi boʻlgan natija va muvaffaqiyat haqidagi tasavvuri; haddan past yoki haddan baland boʻlishi natijaga salbiy taʼsir koʻrsatadi.",
+"Уровень притязаний — представление спортсмена о результате и успехе, которых он хочет достичь; слишком низкий или завышенный уровень негативно влияет на результат.",
+"Level of aspiration is the athlete’s idea of the result and success they want to achieve; a level that is too low or too high harms performance."],
+["va",2,"comp","compass","QADRIYATLARGA YOʻNALGANLIK","ЦЕННОСТНЫЕ ОРИЕНТАЦИИ","VALUE ORIENTATION",
+"Qadriyatlarga yoʻnalganlik sportchi uchun muhim boʻlgan hayotiy va sport qadriyatlari — gʻalaba, salomatlik, oila, halollik, Vatan — tizimini bildiradi.",
+"Ценностные ориентации — система значимых для спортсмена жизненных и спортивных ценностей: победы, здоровья, семьи, честности, Родины.",
+"Value orientation is the system of life and sport values that matter to the athlete — victory, health, family, honesty, homeland."],
+["pm",2,"comp","hand","PSIXOMOTORIKA","ПСИХОМОТОРИКА","PSYCHOMOTOR SKILLS",
+"Psixomotorika ruhiy jarayonlar va harakatlar oʻrtasidagi bogʻliqlik: harakatlarning aniqligi, tezligi, muvofiqligi va koordinatsiyasi.",
+"Психомоторика — связь психических процессов с движениями: точность, скорость, согласованность и координация действий.",
+"Psychomotor skills are the link between mental processes and movement: accuracy, speed, coordination and control of actions."],
+["sp",2,"comp","eye","IXTISOSLASHGAN IDROK","СПЕЦИАЛИЗИРОВАННОЕ ВОСПРИЯТИЕ","SPECIALISED PERCEPTION",
+"Ixtisoslashgan idrok sport turiga xos signallarni — masofa, vaqt, tezlik, toʻp, suv, qarshilik — nozik farqlab sezish qobiliyatidir.",
+"Специализированное восприятие — способность тонко различать сигналы, характерные для вида спорта: дистанцию, время, скорость, мяч, воду, сопротивление.",
+"Specialised perception is the ability to distinguish finely the signals typical of a sport — distance, time, speed, the ball, water, resistance."],
+["om",2,"comp","clock","TEZKOR XOTIRA","ОПЕРАТИВНАЯ ПАМЯТЬ","OPERATIVE MEMORY",
+"Tezkor xotira joriy faoliyat uchun zarur axborotni qisqa muddat saqlab, qayta ishlash qobiliyatidir; taktik vaziyatlarda juda muhim.",
+"Оперативная память — способность кратковременно удерживать и обрабатывать информацию, нужную для текущей деятельности; особенно важна в тактических ситуациях.",
+"Operative memory is the ability to hold and process information briefly for the task in hand; it is vital in tactical situations."],
+["at",2,"comp","eye","DIQQAT","ВНИМАНИЕ","ATTENTION",
+"Diqqat — ongning muayyan obyektga yoʻnalishi va toʻplanishi; uning hajmi, barqarorligi va koʻchishi sport natijasini belgilaydi.",
+"Внимание — направленность и сосредоточенность сознания на объекте; его объём, устойчивость и переключаемость определяют спортивный результат.",
+"Attention is the direction and concentration of consciousness on an object; its span, stability and switching shape sports results."],
+["th",2,"comp","brain","TAFAKKUR","МЫШЛЕНИЕ","THINKING",
+"Tafakkur voqelikni umumlashtirib aks ettirish jarayoni; sportda u taktik fikrlash, vaziyatni baholash va tez qaror qabul qilishda namoyon boʻladi.",
+"Мышление — процесс обобщённого отражения действительности; в спорте проявляется в тактическом мышлении, оценке ситуации и быстром принятии решений.",
+"Thinking is the generalised reflection of reality; in sport it shows in tactical thinking, reading situations and fast decision-making."],
+["es",2,"comp","shield","HISSIY BARQARORLIK","ЭМОЦИОНАЛЬНАЯ УСТОЙЧИВОСТЬ","EMOTIONAL STABILITY",
+"Hissiy barqarorlik — sportchining stress, xatolar va bosim sharoitida faoliyat samaradorligini saqlab qolish qobiliyati.",
+"Эмоциональная устойчивость — способность спортсмена сохранять эффективность деятельности в условиях стресса, ошибок и давления.",
+"Emotional stability is the athlete’s ability to keep performing effectively under stress, mistakes and pressure."],
+["sr",2,"comp","gear","OʻZINI OʻZI BOSHQARISH","САМОРЕГУЛЯЦИЯ","SELF-REGULATION",
+"Oʻzini oʻzi boshqarish — sportchining oʻz holati, his-tuygʻulari va xatti-harakatlarini ongli ravishda nazorat qilish va tuzatish qobiliyati.",
+"Саморегуляция — способность спортсмена сознательно контролировать и корректировать своё состояние, чувства и поведение.",
+"Self-regulation is the athlete’s ability to consciously monitor and adjust their own state, feelings and behaviour."],
+["vq",2,"comp","bolt","IRODAVIY SIFATLAR","ВОЛЕВЫЕ КАЧЕСТВА","VOLITIONAL QUALITIES",
+"Irodaviy sifatlar — maqsadga intilish, qatʼiyat, chidamlilik, tashabbuskorlik va dadillik kabi qiyinchiliklarni yengishni taʼminlovchi fazilatlar.",
+"Волевые качества — целеустремлённость, настойчивость, выдержка, инициативность и смелость; свойства, обеспечивающие преодоление трудностей.",
+"Volitional qualities — determination, persistence, endurance, initiative and boldness — are what enable the athlete to overcome difficulties."],
+["cr",2,"comp","users","TRENER BILAN MUNOSABAT","ОТНОШЕНИЯ С ТРЕНЕРОМ","RELATIONSHIP WITH THE COACH",
+"Trener bilan munosabat ishonch, hurmat va aniq muloqotga asoslanadi; u sportchining oʻqish tezligi va motivatsiyasiga bevosita taʼsir qiladi.",
+"Отношения с тренером строятся на доверии, уважении и ясном общении; они напрямую влияют на скорость обучения и мотивацию спортсмена.",
+"The relationship with the coach rests on trust, respect and clear communication; it directly affects the athlete’s learning speed and motivation."],
+["pr",2,"comp","team","HAMKORLAR BILAN MUNOSABAT","ОТНОШЕНИЯ С ПАРТНЁРАМИ","RELATIONSHIP WITH TEAMMATES",
+"Hamkorlar bilan munosabat jamoaviy hamkorlik, oʻzaro yordam va rollarni taqsimlash qobiliyatini koʻrsatadi, jamoa iqlimini belgilaydi.",
+"Отношения с партнёрами отражают способность к сотрудничеству, взаимопомощи и распределению ролей и определяют климат в команде.",
+"Relationships with teammates show the ability to cooperate, support each other and share roles, and they set the team climate."],
+["rr",2,"comp","scale","RAQIBLAR BILAN MUNOSABAT","ОТНОШЕНИЯ С СОПЕРНИКАМИ","RELATIONSHIP WITH RIVALS",
+"Raqiblar bilan munosabat sport odobi, hurmat va sogʻlom raqobat madaniyatini, shuningdek raqibni baholash va unga ruhiy qarshilik koʻrsatish uslubini aks ettiradi.",
+"Отношения с соперниками отражают спортивную этику, уважение и культуру здоровой конкуренции, а также способ оценки соперника и психологического противостояния ему.",
+"Relationships with rivals reflect sporting ethics, respect and healthy competition, as well as how the athlete assesses and psychologically faces an opponent."],
+["ma",2,"comp","mars","MASKULIN","МАСКУЛИННЫЙ","MASCULINE",
+"Maskulin tip an’anaviy ravishda mustaqillik, raqobatbardoshlik va qatʼiyat bilan bogʻlanadigan ijtimoiy-psixologik xususiyatlar majmuasi.",
+"Маскулинный тип — совокупность социально-психологических качеств, традиционно связываемых с самостоятельностью, конкурентностью и решительностью.",
+"The masculine type is a set of socio-psychological traits traditionally associated with independence, competitiveness and decisiveness."],
+["fe",2,"comp","venus","FEMININ","ФЕМИННЫЙ","FEMININE",
+"Feminin tip an’anaviy ravishda mehribonlik, hamdardlik va hamkorlik bilan bogʻlanadigan ijtimoiy-psixologik xususiyatlar majmuasi.",
+"Фемининный тип — совокупность социально-психологических качеств, традиционно связываемых с заботливостью, эмпатией и сотрудничеством.",
+"The feminine type is a set of socio-psychological traits traditionally associated with warmth, empathy and cooperation."],
+["an",2,"comp","both","ANDROGIN","АНДРОГИННЫЙ","ANDROGYNOUS",
+"Androgin tip maskulin va feminin xususiyatlarni uygʻun qoʻshadi; bunday sportchilar vaziyatga qarab xulq-atvor uslubini moslashuvchan oʻzgartira oladi.",
+"Андрогинный тип гармонично сочетает маскулинные и фемининные черты; такие спортсмены гибко меняют стиль поведения в зависимости от ситуации.",
+"The androgynous type blends masculine and feminine traits; such athletes can flexibly change their behavioural style to suit the situation."],
+/* 4-STEND */
+["s4s",3,"prof","compass","PSIXOLOGNING ASOSIY STRATEGIYASI","ОСНОВНАЯ СТРАТЕГИЯ ПСИХОЛОГА","THE PSYCHOLOGIST’S MAIN STRATEGY",
+"Psixologning asosiy strategiyasi — sportchi duch kelgan qiyin vaziyatda tanlanishi mumkin boʻlgan toʻrt yoʻnalish: vaziyatni oʻzgartirish, oʻzini oʻzgartirish, vaziyatdan chiqish va yangi jihatlarga eʼtibor berish.",
+"Основная стратегия психолога — четыре направления, из которых можно выбирать в трудной для спортсмена ситуации: изменить ситуацию, изменить себя, выйти из ситуации и обратить внимание на новые стороны жизни.",
+"The psychologist’s main strategy comprises four directions to choose from in a difficult situation: change the situation, change oneself, leave the situation, or focus on new aspects of life."],
+["s4a",3,"st","bolt","VAZIYATNI OʻZGARTIRISH","ИЗМЕНИТЬ СИТУАЦИЮ","CHANGE THE SITUATION","","",""],
+["s4b",3,"st","person","VAZIYATNI OʻZGARTIRISH UCHUN OʻZINI OʻZI OʻZGARTIRISH","ИЗМЕНИТЬ СЕБЯ, ЧТОБЫ ИЗМЕНИТЬ СИТУАЦИЮ","CHANGE ONESELF IN ORDER TO CHANGE THE SITUATION","","",""],
+["s4c",3,"st","flag","VAZIYATDAN CHIQISH","ВЫЙТИ ИЗ СИТУАЦИИ","LEAVE THE SITUATION","","",""],
+["s4d",3,"st","sprout","MAZKUR VAZIYATDA SPORTCHI HAYOTINING YANGI JIHATLARIGA EʼTIBOR BERISH","В ЭТОЙ СИТУАЦИИ ОБРАТИТЬ ВНИМАНИЕ НА НОВЫЕ СТОРОНЫ ЖИЗНИ СПОРТСМЕНА","IN THIS SITUATION, FOCUS ON NEW ASPECTS OF THE ATHLETE’S LIFE","","",""],
+["ps",3,"prof","brain","PSIXOLOG","ПСИХОЛОГ","PSYCHOLOGIST",
+"Sport psixologi — sportchi, trener va jamoa bilan ishlaydigan, ilmiy asoslangan usullar yordamida ruhiy tayyorgarlik va psixologik yordamni taʼminlaydigan mutaxassis.",
+"Спортивный психолог — специалист, работающий со спортсменом, тренером и командой и обеспечивающий психологическую подготовку и помощь научно обоснованными методами.",
+"The sport psychologist is a specialist who works with the athlete, coach and team, providing mental preparation and psychological help through scientifically based methods."],
+["k1",3,"prof","book","NAZARIY MEZON","ТЕОРЕТИЧЕСКИЙ КРИТЕРИЙ","THEORETICAL CRITERION",
+"Nazariy mezon psixologning psixologik nazariyalar, sport psixologiyasi qonuniyatlari va usullarini chuqur bilishini bildiradi.",
+"Теоретический критерий означает глубокое знание психологом психологических теорий, закономерностей и методов психологии спорта.",
+"The theoretical criterion means the psychologist’s deep knowledge of psychological theories, the laws and the methods of sport psychology."],
+["k2",3,"prof","person","SHAXSIY TAYYORLIK MEZONI","КРИТЕРИЙ ЛИЧНОЙ ПОДГОТОВЛЕННОСТИ","PERSONAL PREPAREDNESS CRITERION",
+"Shaxsiy tayyorlik mezoni psixologning oʻz ichki dunyosi ustida ishlagani, oʻzini bilishi, etik mezonlarga amal qilishi va supervizordan oʻtganligini anglatadi.",
+"Критерий личной подготовленности означает, что психолог работал над собой, знает себя, следует этическим нормам и проходил супервизию.",
+"The personal preparedness criterion means the psychologist has worked on themselves, knows themselves, follows ethical norms and has had supervision."],
+["k3",3,"prof","gear","AMALIY MEZON","ПРАКТИЧЕСКИЙ КРИТЕРИЙ","PRACTICAL CRITERION",
+"Amaliy mezon psixologning usullarni real sport vaziyatlarida qoʻllash tajribasi va malakasini, shuningdek natijalarni baholash koʻnikmasini ifodalaydi.",
+"Практический критерий выражает опыт и навыки психолога в применении методов в реальных спортивных ситуациях, а также умение оценивать результаты.",
+"The practical criterion expresses the psychologist’s experience in applying methods in real sporting situations and skill in evaluating results."],
+["a1",3,"prof","target","BIR NAZARIYAGA TAYANIB ISHLASH — BIR XIL YONDASHUV","РАБОТА НА ОСНОВЕ ОДНОЙ ТЕОРИИ — ЕДИНЫЙ ПОДХОД","WORKING FROM ONE THEORY — A UNIFORM APPROACH",
+"Bu yondashuvda psixolog bitta nazariya va uning usullariga izchil tayanadi; bu ishning mantiqiy yaxlitligini taʼminlaydi, biroq moslashuvchanlikni cheklashi mumkin.",
+"При таком подходе психолог последовательно опирается на одну теорию и её методы; это обеспечивает логическую цельность работы, но может ограничивать гибкость.",
+"In this approach the psychologist consistently relies on one theory and its methods; this gives the work logical coherence but may limit flexibility."],
+["a2",3,"prof","puzzle","TURLI NAZARIYALARGA YONDASHISH","ОБРАЩЕНИЕ К РАЗНЫМ ТЕОРИЯМ","DRAWING ON DIFFERENT THEORIES",
+"Bu yondashuvda psixolog turli nazariyalardan sportchi va vaziyatga mos usullarni tanlab qoʻllaydi; bu moslashuvchan, ammo yuqori malaka va aniq tanlov mezonini talab qiladi.",
+"При таком подходе психолог выбирает из разных теорий методы, подходящие спортсмену и ситуации; это гибко, но требует высокой квалификации и чётких критериев выбора.",
+"Here the psychologist selects methods from different theories to suit the athlete and the situation; this is flexible but demands high skill and clear selection criteria."],
+["mo",3,"prof","bolt","MOTIVATSION: “KOGNITIV, KONATIV VA EMOTIV” SOHALARDA SUBYEKTIV NAZORATNING ISTALGAN OʻZGARISHLARIGA ERISHISH","МОТИВАЦИОННЫЙ: ДОСТИЖЕНИЕ ЛЮБЫХ ИЗМЕНЕНИЙ СУБЪЕКТИВНОГО КОНТРОЛЯ В «КОГНИТИВНОЙ, КОНАТИВНОЙ И ЭМОТИВНОЙ» СФЕРАХ","MOTIVATIONAL: ACHIEVING ANY CHANGE IN SUBJECTIVE CONTROL IN THE “COGNITIVE, CONATIVE AND EMOTIVE” SPHERES",
+"Bu blok psixologik ishning asosiy maqsadini koʻrsatadi: sportchida oʻz fikrlari, harakatlari va his-tuygʻulari ustidan subyektiv nazoratni oshirish va barqaror ichki oʻzgarishlarga erishish.",
+"Этот блок показывает главную цель психологической работы: повысить у спортсмена субъективный контроль над мыслями, действиями и чувствами и добиться устойчивых внутренних изменений.",
+"This block shows the main aim of psychological work: to raise the athlete’s subjective control over thoughts, actions and feelings and to achieve lasting inner change."],
+["iv",3,"prof","person","INDIVIDUAL","ИНДИВИДУАЛЬНЫЙ","INDIVIDUAL",
+"Individual ish formati psixologning bitta sportchi bilan ishlashi boʻlib, uning shaxsiy xususiyatlari va ehtiyojlariga moslashtirilgan chuqur yordam imkonini beradi.",
+"Индивидуальный формат — работа психолога с одним спортсменом; он позволяет оказать глубокую помощь, учитывающую личные особенности и потребности.",
+"The individual format is the psychologist working with one athlete, which allows deep help tailored to personal traits and needs."],
+["tj",3,"prof","team","JAMOAVIY","КОМАНДНЫЙ","TEAM-BASED",
+"Jamoaviy ish formati butun jamoa yoki guruh bilan ishlashni, jamoa iqlimi, hamkorlik va umumiy maqsadga birlashishni rivojlantirishni nazarda tutadi.",
+"Командный формат предполагает работу со всей командой или группой, развитие командного климата, сотрудничества и сплочённости вокруг общей цели.",
+"The team format involves working with the whole team or group, developing team climate, cooperation and unity around a common goal."],
+["ts",3,"prof","users","TRENER VA SPORTCHI","ТРЕНЕР И СПОРТСМЕН","COACH AND ATHLETE",
+"Trener va sportchi psixologik ishning toʻgʻridan-toʻgʻri ishtirokchilari: ularning munosabati va hamkorligi yordamning samaradorligini belgilaydi.",
+"Тренер и спортсмен — непосредственные участники психологической работы: их отношения и сотрудничество определяют эффективность помощи.",
+"The coach and the athlete are the direct participants in psychological work; their relationship and cooperation determine how effective the help is."],
+["uz",3,"prof","clock","UZLUKSIZ, DOIMIY PROFESSIONAL YONDASHUV","НЕПРЕРЫВНЫЙ, ПОСТОЯННЫЙ ПРОФЕССИОНАЛЬНЫЙ ПОДХОД","CONTINUOUS, CONSTANT PROFESSIONAL APPROACH",
+"Bu tamoyil psixologik yordam bir martalik chora emas, balki butun sport yoʻli davomida tizimli va malakali olib boriladigan jarayon ekanini bildiradi.",
+"Этот принцип означает, что психологическая помощь — не разовая мера, а системный и квалифицированный процесс на протяжении всего спортивного пути.",
+"This principle means that psychological help is not a one-off measure but a systematic, skilled process throughout the whole sporting career."],
+["ht",3,"help","hand","PSIXOLOGIK YORDAM TURLARI VA SHAKLLARI","ВИДЫ И ФОРМЫ ПСИХОЛОГИЧЕСКОЙ ПОМОЩИ","TYPES AND FORMS OF PSYCHOLOGICAL ASSISTANCE",
+"Psixologik yordam turlari va shakllari sportchiga koʻrsatiladigan yordamning profilaktikadan treningacha boʻlgan butun spektrini qamrab oladi.",
+"Виды и формы психологической помощи охватывают весь спектр поддержки спортсмена — от профилактики до тренинга.",
+"The types and forms of psychological assistance cover the whole range of support for the athlete, from prevention to training."],
+["h1",3,"help","shield","PSIXOLOGIK PROFILAKTIKA","ПСИХОЛОГИЧЕСКАЯ ПРОФИЛАКТИКА","PSYCHOLOGICAL PREVENTION",
+"Psixologik profilaktika ruhiy muammolar paydo boʻlishining oldini olish, ruhiy salomatlikni va stressga chidamlilikni mustahkamlashga qaratilgan ishdir.",
+"Психологическая профилактика — работа, направленная на предупреждение психологических проблем, укрепление психического здоровья и стрессоустойчивости.",
+"Psychological prevention is work aimed at preventing psychological problems and strengthening mental health and stress resilience."],
+["h2",3,"help","eye","PSIXOLOGIK KOʻRIK","ПСИХОЛОГИЧЕСКОЕ ОБСЛЕДОВАНИЕ","PSYCHOLOGICAL ASSESSMENT",
+"Psixologik koʻrik test, kuzatuv va suhbat yordamida sportchining psixologik holati va xususiyatlarini aniqlashdir; u keyingi ish rejasining asosi boʻladi.",
+"Психологическое обследование — выявление психологического состояния и особенностей спортсмена с помощью тестов, наблюдения и беседы; оно служит основой дальнейшего плана работы.",
+"Psychological assessment identifies the athlete’s psychological state and traits through tests, observation and interviews, forming the basis of the work plan."],
+["h3",3,"help","heart","PSIXOLOGIK REABILITATSIYA","ПСИХОЛОГИЧЕСКАЯ РЕАБИЛИТАЦИЯ","PSYCHOLOGICAL REHABILITATION",
+"Psixologik reabilitatsiya jarohat, magʻlubiyat yoki ruhiy zoʻriqishdan keyin sportchining ruhiy holati va faoliyatga ishonchini tiklashga yordam beradi.",
+"Психологическая реабилитация помогает восстановить психическое состояние и уверенность в деятельности после травмы, поражения или психического напряжения.",
+"Psychological rehabilitation helps restore the athlete’s mental state and confidence after injury, defeat or mental strain."],
+["h4",3,"help","gear","PSIXOLOGIK KORREKSIYA","ПСИХОЛОГИЧЕСКАЯ КОРРЕКЦИЯ","PSYCHOLOGICAL CORRECTION",
+"Psixologik korreksiya sportchining nomaqbul reaksiyalari, xulq-atvori yoki hissiy holatini maxsus usullar bilan tuzatishga yoʻnaltirilgan ishdir.",
+"Психологическая коррекция — работа по исправлению нежелательных реакций, поведения или эмоционального состояния спортсмена специальными методами.",
+"Psychological correction is work aimed at correcting the athlete’s undesirable reactions, behaviour or emotional state with special methods."],
+["h5",3,"help","chat","PSIXOLOGIK MASLAHAT","ПСИХОЛОГИЧЕСКОЕ КОНСУЛЬТИРОВАНИЕ","PSYCHOLOGICAL COUNSELLING",
+"Psixologik maslahat sportchiga oʻz muammosini tushunishga va mustaqil yechim topishga yordam beradigan suhbat shaklidagi yordamdir.",
+"Психологическое консультирование — помощь в форме беседы, помогающая спортсмену понять свою проблему и самостоятельно найти решение.",
+"Psychological counselling is help in the form of conversation that lets the athlete understand a problem and find a solution independently."],
+["kg",3,"prof","brain","KOGNITIV","КОГНИТИВНЫЙ","COGNITIVE",
+"Kognitiv soha sportchining anglash, tushunish va oʻzi haqidagi tasavvurlarini qamrab oladi; bu yerda ish ongli tahlil va yangi xulosalar sari boradi.",
+"Когнитивная сфера охватывает осознание, понимание и представления спортсмена о себе; работа здесь идёт к осознанному анализу и новым выводам.",
+"The cognitive sphere covers the athlete’s awareness, understanding and ideas about themselves; work here moves toward conscious analysis and new conclusions."],
+["kn",3,"prof","bolt","KONATIV (XULQ-ATVOR)","КОНАТИВНЫЙ (ПОВЕДЕНИЕ)","CONATIVE (BEHAVIOUR)",
+"Konativ soha sportchining amaliy xulq-atvori va harakatlarini qamrab oladi; maqsad samarali xatti-harakatlarni mustahkamlash.",
+"Конативная сфера охватывает практическое поведение и действия спортсмена; цель — закрепление эффективных способов поведения.",
+"The conative sphere covers the athlete’s practical behaviour and actions; the goal is to consolidate effective ways of behaving."],
+["em",3,"prof","heart","EMOTIV (HIS-TUYGʻU)","ЭМОТИВНЫЙ (ЧУВСТВА)","EMOTIVE (FEELINGS)",
+"Emotiv soha sportchining his-tuygʻulari va kechinmalarini qamrab oladi; ish ularni anglash, ifodalash va boshqarishga qaratilgan.",
+"Эмотивная сфера охватывает чувства и переживания спортсмена; работа направлена на их осознание, выражение и управление ими.",
+"The emotive sphere covers the athlete’s feelings and experiences; work focuses on recognising, expressing and managing them."],
+["g1",3,"kg","eye","Sportchi va trenerning oʻz xulq-atvori va muayyan vaziyatlarga reaksiyasi haqida tasavvurlari","Представления спортсмена и тренера о собственном поведении и реакциях на конкретные ситуации","The athlete’s and coach’s ideas about their own behaviour and reactions to particular situations","","",""],
+["g2",3,"kg","person","Sportchi oʻzini oʻzi idrok etishi va xulq-atvor stereotiplarini anglashi","Самовосприятие спортсмена и осознание стереотипов поведения","The athlete’s self-perception and awareness of behavioural stereotypes","","",""],
+["g3",3,"kg","pulse","Musobaqa oldi va musobaqa jarayonidagi psixologik omillar va somatik buzilishlar orasidagi bogʻliqlikni anglash","Осознание связи между психологическими факторами и соматическими нарушениями в предсоревновательный и соревновательный периоды","Understanding the link between psychological factors and somatic disturbances before and during competition","","",""],
+["g4",3,"kg","scale","Mojarolar va ruhiy jarohatlovchi vaziyatlarni kelib chiqishida oʻzining roli va javobgarligini his qilish","Ощущение собственной роли и ответственности в возникновении конфликтов и психотравмирующих ситуаций","Sensing one’s own role and responsibility in the emergence of conflicts and psychologically traumatic situations","","",""],
+["g5",3,"kg","link","Shaxslararo munosabat usullari va oʻziga oʻzi munosabat shakllanish sharoitlarini aniqlash","Выявление способов межличностных отношений и условий формирования отношения к себе","Identifying ways of interpersonal relations and the conditions in which self-attitude forms","","",""],
+["x1",3,"kn","gear","Sportchidagi noadekvat reaksiyalarni korreksiyalash","Коррекция неадекватных реакций у спортсмена","Correcting inadequate reactions in the athlete","","",""],
+["x2",3,"kn","star","Xulq-atvorning samarali jihatlarini oʻzlashtirish","Освоение эффективных аспектов поведения","Mastering effective aspects of behaviour","","",""],
+["e1",3,"em","hand","Sportchining mutaxassis tomonidan emotsional qoʻllab-quvvatlanishi","Эмоциональная поддержка спортсмена со стороны специалиста","Emotional support of the athlete by the specialist","","",""],
+["e2",3,"em","chat","Sportchining oʻz tuygʻularini anglashi va uni yuzaga chiqarishi","Осознание спортсменом своих чувств и их выражение","The athlete’s awareness and expression of their own feelings","","",""],
+["e3",3,"em","heart","Sportchining oʻziga nisbatan yanada samimiy munosabatni shakllantirishi","Формирование у спортсмена более искреннего отношения к себе","The athlete developing a more sincere attitude toward themselves","","",""],
+["e4",3,"em","sprout","Hissiy kechinmalarni boshdan oʻtkazish va emotsional munosabat usullarini oʻzgartirish","Проживание эмоциональных переживаний и изменение способов эмоционального отношения","Going through emotional experiences and changing ways of emotional response","","",""]
+];
+/* ---------- MA'LUMOT MODELI ---------- */
+var T={},ORDER=[];
+R.forEach(function(r){T[r[0]]={id:r[0],s:r[1],c:r[2],i:r[3],n:[r[4],r[5],r[6]],e:[r[7],r[8],r[9]]};ORDER.push(r[0]);});
+/* qayta ishlatiladigan terminlar */
+var L=0;
+function cap(s){return s.charAt(0)+s.slice(1).toLowerCase();}
+function nm(id){return T[id].n[L];}
+function defn(id){
+  var t=T[id],tp=TP[t.c],name=cap(t.n[L]).replace(/\.$/,'');
+  var out=[];
+  if(t.e[L])out.push(t.e[L]);
+  out.push(tp.s[L].replace('{t}',name));
+  out.push(tp.a[L].replace('{t}',name));
+  out.push(CLOSE[L].replace('{s}',ST[t.s].sh[L]));
+  return out;
+}
+/* ---------- TUZISH ---------- */
+function N(id,cls){return '<button type="button" class="node '+(cls||'')+'" data-id="'+id+'"><span class="ic">'+svg(T[id].i)+'</span><span class="t"></span></button>';}
+function blk(head,items,cls){return '<div class="'+(cls||'blk')+' rv" data-b="'+head+'">'+N(head,'head')+items.map(function(x){return N(x,'item');}).join('')+'</div>';}
+function R_(h){return h;}
+document.getElementById('b1').innerHTML=
+ '<div class="lvl rv">'+N('s1root','big')+'</div>'+
+ '<div class="lvl rv">'+N('s1a')+N('s1b')+'</div>'+
+ '<div class="lvl four rv">'+N('s1c')+N('s1d')+N('s1e')+N('s1f')+'</div>'+
+ '<div class="lvl rv">'+N('s1g')+N('s1h')+'</div>'+
+ '<div class="lvl rv">'+N('s1i','big')+'</div>';
+function rowOf(a,cls){return '<div class="row rv '+(cls||'')+'">'+a.map(function(x){return N(x);}).join('')+'</div>';}
+document.getElementById('b2').innerHTML=
+ rowOf(['s2an','s1root','s2pa','s2ap','s2sm'])+
+ rowOf(['s2pg','s2ge','s2pl','s2dp','s2sp','s2mp','s2kp','s2pt'])+
+ '<div class="row mid rv"><div class="grp">'+['s2cn','s2bp','s2sf','s2pf'].map(function(x){return N(x);}).join('')+'</div>'+N('s2c','big core')+'<div class="grp">'+['s2so','s2tm','s2ps','s3r'].map(function(x){return N(x);}).join('')+'</div></div>'+
+ rowOf(['s2pk','s2pn','s2pc','s2pd','s2lp','s2gp','s2mg','s2ld'])+
+ rowOf(['s2pr','s2pe','s2so2','s2sg','s2mn']);
+document.getElementById('b3').innerHTML=
+ '<div class="lvl rv">'+N('s3r','big')+'</div><div class="lvl rv">'+N('s3m','big')+'</div>'+
+ '<div class="cols">'+
+ blk('c1',['nt','tm','ch'],'col')+blk('c2',['in','as','va'],'col')+blk('c3',['pm','sp','om','at','th'],'col')+
+ blk('c4',['es','sr','vq'],'col')+blk('c5',['cr','pr','rr'],'col')+blk('c6',['ma','fe','an'],'col')+'</div>'+
+ '<div class="lvl rv">'+N('s3d','big')+'</div>';
+document.getElementById('b4').innerHTML='<div class="g4">'+
+ '<div class="a">'+blk('s4s',['s4a','s4b','s4c','s4d'],'blk')+'</div>'+
+ '<div class="hp">'+blk('ht',['h1','h2','h3','h4','h5','s2pr'],'blk')+'</div>'+
+ '<div class="m rv">'+N('mo','item')+'</div>'+
+ '<div class="chain rv"><div class="pair">'+N('iv')+N('tj')+'</div><span class="ar">→</span>'+N('ts')+'<span class="ar">→</span>'+N('uz')+'</div>'+
+ '<div class="p rv">'+N('ps','big')+'</div>'+
+ '<div class="crit" id="crit">'+['k1','k2','k3'].map(function(x){return '<div class="rv" style="margin-bottom:10px">'+N(x,'item')+'</div>';}).join('')+'</div>'+
+ '<div class="apps rv" id="apps"><div style="display:flex;flex-direction:column;gap:10px">'+N('a1','item')+N('a2','item')+'</div></div>'+
+ '<div class="cards"><div class="card rv" data-b="kg">'+N('kg','head')+['g1','g2','g3','g4','g5'].map(function(x){return N(x,'item');}).join('')+'</div>'+
+ '<div class="card rv" data-b="kn">'+N('kn','head')+['x1','x2'].map(function(x){return N(x,'item');}).join('')+'</div>'+
+ '<div class="card rv" data-b="em">'+N('em','head')+['e1','e2','e3','e4'].map(function(x){return N(x,'item');}).join('')+'</div></div></div>';
+/* Psixologik trening ikkinchi stendda ham, 4-stendda ham ishlatiladi: 'pr_' -> s2pr */
+/* ikkinchi stendda 'cr' ... id to‘qnashuvi yo‘q: 'pr' (hamkorlar) va 'pr_' bir-biridan farqli */
+
+/* ---------- CHIZIQLAR ---------- */
+function mkLines(board){var s=board.querySelector('.lines');if(s)return s;s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','lines');board.insertBefore(s,board.firstChild);return s;}
+function el(board,sel){return board.querySelector(sel);}
+function nd(board,id,i){var a=board.querySelectorAll('[data-id="'+id+'"]');return a[i||0];}
+function pt(board,e,side){var b=board.getBoundingClientRect(),r=e.getBoundingClientRect();var x=r.left-b.left+r.width/2,y=r.top-b.top+r.height/2;if(side==='b')y=r.bottom-b.top;if(side==='t')y=r.top-b.top;return[x,y];}
+var P={};
+function conn(board,svgn,a,b,mode){
+  if(!a||!b)return;
+  var p,q,d;
+  if(mode==='c'){p=pt(board,a);q=pt(board,b);d='M'+p[0]+' '+p[1]+'L'+q[0]+' '+q[1];}
+  else{p=pt(board,a,'b');q=pt(board,b,'t');var m=(p[1]+q[1])/2;d='M'+p[0]+' '+p[1]+'C'+p[0]+' '+m+' '+q[0]+' '+m+' '+q[0]+' '+q[1];}
+  var path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);svgn.appendChild(path);
+}
+function draw(){
+  var b1=document.getElementById('b1'),b2=document.getElementById('b2'),b3=document.getElementById('b3'),b4=document.getElementById('b4');
+  [b1,b2,b3,b4].forEach(function(b){var s=mkLines(b);s.innerHTML='';s.setAttribute('width',b.clientWidth);s.setAttribute('height',b.clientHeight);});
+  var s=b1.querySelector('.lines'),b=b1;
+  function c(x,y){conn(b,s,nd(b,x),nd(b,y));}
+  c('s1root','s1a');c('s1root','s1b');c('s1b','s1c');c('s1b','s1d');c('s1a','s1e');c('s1a','s1f');
+  c('s1c','s1g');c('s1d','s1g');c('s1e','s1h');c('s1f','s1h');c('s1g','s1i');c('s1h','s1i');
+  b=b2;s=b2.querySelector('.lines');var core=nd(b,'s2c');
+  b.querySelectorAll('.node:not(.core)').forEach(function(n){conn(b,s,core,n,'c');});
+  b=b3;s=b3.querySelector('.lines');
+  conn(b,s,nd(b,'s3r'),nd(b,'s3m'));
+  b.querySelectorAll('.col').forEach(function(col){conn(b,s,nd(b,'s3m'),col.querySelector('.head'));conn(b,s,col,nd(b,'s3d'));});
+  b=b4;s=b4.querySelector('.lines');
+  ['k1','k2','k3'].forEach(function(k){conn(b,s,nd(b,'ps'),nd(b,k),'c');conn(b,s,nd(b,k),nd(b,'a1'),'c');conn(b,s,nd(b,k),nd(b,'a2'),'c');});
+  conn(b,s,nd(b,'mo'),nd(b,'iv'),'c');conn(b,s,nd(b,'s4s'),nd(b,'mo'));
+  ['kg','kn','em'].forEach(function(k){conn(b,s,nd(b,'mo'),nd(b,k)); });
+}
+/* ---------- MATNLARNI YANGILASH ---------- */
+function paint(){
+  document.documentElement.lang=['uz','ru','en'][L];
+  document.querySelectorAll('[data-id]').forEach(function(b){var t=b.querySelector('.t');if(t)t.textContent=nm(b.getAttribute('data-id'));});
+  document.querySelectorAll('[data-u]').forEach(function(e){e.textContent=U[e.getAttribute('data-u')][L];});
+  document.querySelectorAll('[data-st]').forEach(function(e){e.textContent=ST[+e.getAttribute('data-st')][e.getAttribute('data-k')][L];});
+  document.getElementById('nav').innerHTML=ST.map(function(s,i){return '<a href="#st'+(i+1)+'">'+(i+1)+'. '+s.sh[L]+'</a>';}).join('');
+  document.getElementById('q').placeholder=U.search[L];
+  document.getElementById('pv').textContent=U.prev[L];document.getElementById('nx').textContent=U.next[L];
+  document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',+b.dataset.l===L);});
+  document.title=U.title[L];
+  requestAnimationFrame(draw);
+}
+document.getElementById('lang').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;L=+b.dataset.l;
+  try{localStorage.setItem('sp_lang',L);}catch(x){}
+  var m=document.querySelector('main');m.classList.remove('swap');void m.offsetWidth;m.classList.add('swap');
+  paint();if(cur){show(cur,true);}
+});
+/* ---------- MAVZU ---------- */
+var tg=document.getElementById('tg');
+var SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+function theme(t){document.documentElement.setAttribute('data-theme',t);tg.innerHTML=t==='dark'?SUN:MOON;try{localStorage.setItem('sp_theme',t);}catch(x){}}
+tg.addEventListener('click',function(){theme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');});
+/* ---------- MODAL ---------- */
+var md=document.getElementById('md'),cur=null,q=document.getElementById('q'),sr=document.getElementById('sr');
+function show(id,quiet){
+  cur=id;var t=T[id];
+  document.getElementById('mbody').style.setProperty('--ac','var(--c'+t.s+')');
+  document.getElementById('mic').innerHTML=svg(t.i);
+  document.getElementById('mchip').textContent=U.stand[L]+' '+(t.s+1)+' · '+ST[t.s].sh[L];
+  document.getElementById('mt').textContent=cap(t.n[L]);
+  document.getElementById('mp').innerHTML=defn(id).map(function(p){return '<p></p>';}).join('');
+  var ps=document.querySelectorAll('#mp p'),d=defn(id);ps.forEach(function(p,i){p.textContent=d[i];});
+  document.getElementById('mc').textContent=(ORDER.indexOf(id)+1)+' / '+ORDER.length;
+  if(!quiet){var b=document.getElementById('mbody');b.classList.remove('swap');void b.offsetWidth;b.classList.add('swap');b.scrollTop=0;}
+}
+function open_(id){show(id);md.classList.add('show');md.setAttribute('aria-hidden','false');q.value='';sr.style.display='none';}
+function close_(){md.classList.remove('show');md.setAttribute('aria-hidden','true');cur=null;}
+function step(d){var i=ORDER.indexOf(cur);show(ORDER[(i+d+ORDER.length)%ORDER.length]);}
+document.querySelector('main').addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)open_(b.getAttribute('data-id'));});
+document.getElementById('mx').onclick=close_;
+md.addEventListener('click',function(e){if(e.target===md)close_();});
+document.getElementById('pv').onclick=function(){step(-1);};
+document.getElementById('nx').onclick=function(){step(1);};
+document.addEventListener('keydown',function(e){
+  if(!md.classList.contains('show'))return;
+  if(e.key==='Escape')close_();
+  else if(document.activeElement!==q){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);}
+});
+q.addEventListener('input',function(){
+  var v=q.value.trim().toLowerCase();
+  if(!v){sr.style.display='none';return;}
+  var res=ORDER.filter(function(id){return T[id].n[L].toLowerCase().indexOf(v)>-1;}).slice(0,8);
+  sr.innerHTML=res.map(function(id){return '<button type="button" data-go="'+id+'">'+cap(T[id].n[L])+'</button>';}).join('')||'<button type="button" disabled>—</button>';
+  sr.style.display='block';
+});
+sr.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){show(b.dataset.go);q.value='';sr.style.display='none';}});
+/* ---------- SCROLL REVEAL ---------- */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){
+    if(!en.isIntersecting)return;
+    var e=en.target,d=Math.min(+e.dataset.d||0,600);
+    e.style.transitionDelay=d+'ms';e.classList.add('in');io.unobserve(e);
+    setTimeout(function(){e.classList.remove('rv','in');e.style.transitionDelay='';clearTimeout(window._rt);window._rt=setTimeout(draw,60);},d+700);
+  });
+},{threshold:.08});
+document.querySelectorAll('.rv').forEach(function(e,i){
+  var sib=Array.prototype.indexOf.call(e.parentNode.children,e);e.dataset.d=sib*90;io.observe(e);
+});
+/* ---------- BOSHLASH ---------- */
+try{var sl=localStorage.getItem('sp_lang');if(sl!==null)L=+sl||0;var th=localStorage.getItem('sp_theme');theme(th==='dark'?'dark':'light');}catch(x){theme('light');}
+paint();
+window.addEventListener('resize',function(){requestAnimationFrame(draw);});
+window.addEventListener('load',function(){draw();});
+if(window.ResizeObserver){new ResizeObserver(function(){requestAnimationFrame(draw);}).observe(document.body);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
